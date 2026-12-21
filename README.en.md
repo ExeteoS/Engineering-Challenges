@@ -10,9 +10,9 @@ Each case is a separate branch with local rules, documentation, source code, set
 
 ## First case
 
-[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) transforms meeting transcripts into structured briefs and action items. Specifications are agreed; final implementation and public demo are pending.
+[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) transforms meeting transcripts into structured briefs and action items. The F1 technical foundation is published and locally verified: reproducible installation, production build, HTTP 200 and agent instruction integrity. Meeting analysis, LLM integration and public deployment remain pending.
 
-[Product specification](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md) · [Architecture](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/ARCHITECTURE.md) · [Test plan](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/TEST-PLAN.md)
+[Product specification](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md) · [Architecture](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/ARCHITECTURE.md) · [Test plan](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/TEST-PLAN.md) · [F1 evidence](https://github.com/ExeteoS/Engineering-Challenges/blob/91487810b17f433d0a1d707c813ae00b4014c266/docs/F1-BOOTSTRAP.md) · [F1 commit](https://github.com/ExeteoS/Engineering-Challenges/commit/91487810b17f433d0a1d707c813ae00b4014c266)
 
 ## Navigation
 

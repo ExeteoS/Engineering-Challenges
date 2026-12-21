@@ -8,9 +8,9 @@
 | --- | --- |
 | Branch / Ветка | [project/meeting-brief](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) |
 | Focus / Направление | Fullstack · AI integration · structured outputs · user data lifecycle |
-| Status / Статус | SPECIFICATION — принятые требования / agreed requirements |
-| Source / Код | Pending final implementation / ожидается реализация |
-| Tests / Проверки | Planned, no final-implementation test results / пока план |
+| Status / Статус | F1 LOCALLY VERIFIED — опубликованный технический фундамент / published technical foundation |
+| Source / Код | Next.js bootstrap published / каркас Next.js опубликован; функционал в разработке / product functionality pending |
+| Tests / Проверки | F1: npm ci, HTTP 200, build, typecheck (no diagnostics reported), AGENTS.md integrity / локальные проверки каркаса; функциональные тесты ожидаются / feature tests pending |
 | Public demo / Демо | Pending / не опубликовано для проверки работодателем |
 | Video / Видео | Pending / запланировано |
 
@@ -24,6 +24,9 @@
 - [Roadmap](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/ROADMAP.md)
 - [Test plan](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/TEST-PLAN.md)
 - [Agent instructions](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/AGENTS.md)
+
+- [F1 Bootstrap — engineering evidence / инженерный отчёт](https://github.com/ExeteoS/Engineering-Challenges/blob/91487810b17f433d0a1d707c813ae00b4014c266/docs/F1-BOOTSTRAP.md)
+- [F1 commit — 9148781](https://github.com/ExeteoS/Engineering-Challenges/commit/91487810b17f433d0a1d707c813ae00b4014c266)
 
 ### Evidence policy / Политика доказательств
 
