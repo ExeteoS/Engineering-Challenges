@@ -1,0 +1,89 @@
+# Визуальная система / Design system
+
+**MB-001 · Revision 0.1 · 2026-12-21**  
+**RU** — каноническая версия / **EN** — synchronized translation.  
+[Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
+
+## Русская версия
+
+### Согласованное направление
+
+Тёмно-графитовые блоки с мягкими янтарно-неоновыми акцентами; контраст и читаемость выше декоративных эффектов. Интерфейс ориентирован на продукт, не на типовую форму. Коротко описать назначение и механизм отправки текста на обработку. Название — Meeting Brief.
+
+### Компоновка
+
+```text
+Header: Meeting Brief | модель / настройки | вход / ЛК
+Краткое объяснение продукта
++-----------------+-----------------+-----------------+
+| Расшифровка     | Резюме          | Договорённости  |
+| Ввод + запуск   | Структурирован. | Открытые вопросы|
++-----------------+-----------------+-----------------+
+| План действий: задача | ответственные | срок | порядок |
++----------------------------------------------------------+
+| Редактирование | Сохранить (только ЛК) | PDF DOCX Markdown|
++----------------------------------------------------------+
+```
+
+Результат виден только после обработки или в явно отмеченном примере. Нижний блок задач не имитирует порядок, когда порядок не определён. Внутри задач/договорённостей — раскрываемые подтверждающие фрагменты.
+
+### Системные состояния
+
+- Empty input: уведомление рядом с полем, фокус; не отправлять запрос.
+- Processing: индикатор, блокировка повторной отправки; понятный статус.
+- Success: раздельные разделы, ручная корректировка, экспорт.
+- No tasks: явно сообщить об отсутствии задач.
+- Error: доступное сообщение и повтор; введённый текст не теряется.
+- Unsaved: предложить явное сохранение только авторизованным.
+- Archived: дата истечения, продление, экспорт, удаление.
+- Guest: архив недоступен; пояснение возможностей гостя.
+- Edited: визуальная отметка пользовательской правки; цитата не становится доказательством нового текста.
+
+### Детали для проверки
+
+Палитра-кандидат (не финальное утверждение): фон #17191D, поверхности #22252B, границы #383A40, акцент #E5B65C, основной текст #F1F1F3, вторичный #A1A1AA. Акцент использовать для действий и состояния; ошибки отличать текстом и иконкой. Предлагается адаптивное расположение колонок в одну колонку на узком экране; клавиатурная навигация, фокус, читаемые шрифты. Проверить реальный контраст и поведение длинного текста до приёмки.
+
+Не публиковать макеты как функциональный продукт. Скриншоты настоящей реализации и демонстрацию добавить после проверки.
+
+---
+
+## English version
+
+### Agreed direction
+
+Dark graphite blocks with soft amber/neon accents; prioritize contrast and readability over decoration. A product workspace rather than a generic generated form. Briefly explain what the app does and how text is processed. Product name: Meeting Brief.
+
+### Layout
+
+```text
+Header: Meeting Brief | model/settings | sign-in/account
+Concise product explanation
++-----------------+-----------------+-----------------+
+| Transcript      | Summary         | Agreements      |
+| Input + analyze | Structured      | Open questions  |
++-----------------+-----------------+-----------------+
+| Action plan: task | assignees | deadline | sequence |
++------------------------------------------------------+
+| Edit | Save (account only) | PDF DOCX Markdown       |
++------------------------------------------------------+
+```
+
+Results appear after processing or in an explicitly labeled example. The task area must not imply a sequence where none was agreed. Tasks/agreements expose supporting excerpts.
+
+### System states
+
+- Empty input: inline notice, focus; no request.
+- Processing: indicator, suppress duplicate submit; clear status.
+- Success: separate sections, human edits, export.
+- No tasks: explicit absence message.
+- Error: accessible notice and retry; retain input.
+- Unsaved: offer explicit save only to authenticated users.
+- Archived: expiry date, extension, export, delete.
+- Guest: no archive; explain guest capabilities.
+- Edited: mark human edits; the old quote does not prove new wording.
+
+### Details to verify
+
+Candidate palette (not final approval): background #17191D, surfaces #22252B, borders #383A40, accent #E5B65C, text #F1F1F3, secondary #A1A1AA. Apply accent to actions and status; distinguish errors by text and icon. Proposed responsive single-column layout on narrow screens, keyboard navigation, focus and readable fonts. Verify actual contrast and long-content behavior before acceptance.
+
+Do not present mockups as functional products. Add screenshots of implementation and a demo after verification.

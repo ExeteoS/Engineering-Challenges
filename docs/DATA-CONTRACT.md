@@ -1,0 +1,173 @@
+# Контракт данных / Data contract
+
+**MB-001 · Revision 0.1 · 2026-12-21**  
+**RU** — каноническая версия / **EN** — synchronized translation.  
+[Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
+
+## Русская версия
+
+### Принятые принципы
+
+Разделять вход запроса, результат модели, проверенный/исправленный протокол и системную архивную запись. Один итоговый протокол используется интерфейсом, архивом и всеми экспортами. Никаких LLM-генерируемых userId, сроков хранения или прав доступа.
+
+Вход: обязательные непустой текст и выбранная модель; необязательное название встречи; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит размера согласовать на этапе реализации.
+
+### Пример контракта модели (JSON, иллюстрация, не исполняемый тест)
+
+Исходный пример: «Договорились выпустить первую версию в пятницу. Аня подготовит макет, Борис проверит форму.»
+
+```json
+{
+  "summary": "Команда договорилась выпустить первую версию в пятницу.",
+  "decisions": [
+    {
+      "description": "Выпустить первую версию в пятницу.",
+      "evidence": "Договорились выпустить первую версию в пятницу."
+    }
+  ],
+  "openQuestions": [],
+  "tasks": [
+    {
+      "description": "Подготовить макет",
+      "assignees": ["Аня"],
+      "deadline": null,
+      "sequence": null,
+      "evidence": "Аня подготовит макет"
+    },
+    {
+      "description": "Проверить форму",
+      "assignees": ["Борис"],
+      "deadline": null,
+      "sequence": null,
+      "evidence": "Борис проверит форму"
+    }
+  ]
+}
+```
+
+| Поле | Семантика |
+| --- | --- |
+| summary | строка, краткое содержание |
+| decisions | массив принятых договорённостей (description, evidence) |
+| openQuestions | массив вопросов, оставшихся нерешёнными (предлагается description, evidence при наличии) |
+| tasks | массив конкретных поручений; пустой массив, если задач нет |
+| assignees | массив явно названных ответственных, включая нескольких; пустой массив при отсутствии |
+| deadline | исходная формулировка срока задачи или null; не переводить относительные сроки в даты |
+| sequence | явный порядок выполнения или null; не назначать порядок автоматически. Числовое представление и частичный порядок уточнить при реализации |
+| evidence | дословная цитата, поддерживающая утверждение; для задачи и договорённости модели обязательна |
+
+Не присваивать общий срок выпуска задачам. Не включать предложение, отменённую задачу или гипотезу как решение. Пустые массивы отличаются от неизвестного значения; UI показывает отсутствие задач явно, а отсутствующие атрибуты не выдаёт за определённые.
+
+### Проверка и происхождение
+
+Сервер проверяет форму и типы, отсутствие лишних полей, размер и наличие цитат в исходном тексте. Совпадение строки — необходимое, но не достаточное условие: семантика (связь срока и исполнителя с нужной задачей) проверяется промптом, тестами и человеком. Ошибочный/неполный ответ не представляется валидным протоколом; конкретную стратегию отклонения/исправления определить отдельно.
+
+После генерации человек может менять протокол, добавлять и удалять задачи. Система проставляет признак редактирования на изменённом элементе, а не просит LLM подтверждать правку. Исходная цитата может быть показана как историческое основание исходного вывода, но не как доказательство новой формулировки; для добавленного вручную элемента цитата может отсутствовать. При сохранении и экспорте отражать итог пользователя и происхождение. Точный машинный формат per-item provenance и схема валидации ручных записей — следующий технический контракт.
+
+### Архивная запись (метаданные приложения)
+
+| Поле | Назначение |
+| --- | --- |
+| id | серверный уникальный ID записи |
+| userId | владелец, из подтверждённой сессии |
+| title | заданное пользователем название (значение по умолчанию уточнить) |
+| createdAt | дата обработки |
+| savedAt | момент явного сохранения |
+| expiresAt | срок хранения |
+| model | фактически использованные provider/model, не ключ |
+| editedByUser | наличие ручных изменений, дополнительно к меткам отдельных элементов |
+| schemaVersion | версия формата |
+| result | единый итоговый протокол, включая фрагменты и метки |
+
+Не хранить полную расшифровку, BYOK или 3 отдельные копии PDF/DOCX/MD. Запись создаётся только зарегистрированным пользователем по явному действию. Сохранять текущий итог, а не автоматически исходный ответ. Гостю возвращается временный результат, доступен экспорт. Сохранение уже архивированных правок не согласовано.
+
+### Сроки
+
+Принято: 30 дней от сохранения; уведомление за 3 дня в аккаунте и email; дополнительный срок 30 дней от текущего expiresAt; по истечении без продления удаление. Доступ до истечения, ручное удаление и повторный экспорт до истечения. 
+
+Предлагаемый технический контракт (уточнить перед реализацией): timestamps в UTC; запрет доступа к истёкшей записи даже при задержке фонового задания; атомарное продление только действующей записи; повторяемое задание, не отправляющее систематически дубликаты уведомлений; проверка и гарантированное удаление истёкших записей с учётом резервных копий и политики хостинга. Статус планировщика и email пока не подтверждены.
+
+---
+
+## English version
+
+### Agreed principles
+
+Separate request input, model output, reviewed/edited brief and system archive record. The same final brief is used by UI, archive and every export. No model-generated userId, retention metadata or access rights.
+
+Input: non-empty transcript and selected model are required; meeting title optional; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Confirm size limits in implementation.
+
+### Model contract example (JSON, illustrative, not an executed test)
+
+Example transcript: “We agreed to release the first version on Friday. Anya will prepare the mockup, Boris will check the form.”
+
+```json
+{
+  "summary": "The team agreed to release the first version on Friday.",
+  "decisions": [
+    {
+      "description": "Release the first version on Friday.",
+      "evidence": "We agreed to release the first version on Friday."
+    }
+  ],
+  "openQuestions": [],
+  "tasks": [
+    {
+      "description": "Prepare the mockup",
+      "assignees": ["Anya"],
+      "deadline": null,
+      "sequence": null,
+      "evidence": "Anya will prepare the mockup"
+    },
+    {
+      "description": "Check the form",
+      "assignees": ["Boris"],
+      "deadline": null,
+      "sequence": null,
+      "evidence": "Boris will check the form"
+    }
+  ]
+}
+```
+
+| Field | Semantics |
+| --- | --- |
+| summary | string, concise content |
+| decisions | array of accepted agreements (description, evidence) |
+| openQuestions | unresolved questions (proposed description and available evidence) |
+| tasks | array of concrete tasks; empty array if none |
+| assignees | array of explicitly named people, including multiple; empty when none |
+| deadline | original task-deadline wording or null; no conversion of relative dates |
+| sequence | explicit execution order or null; no invented order. Numeric representation and partial ordering to be refined |
+| evidence | verbatim excerpt supporting a claim; required for model-produced tasks and agreements |
+
+Do not assign a global release date to tasks. Do not treat proposals, canceled tasks or hypotheses as decisions. Empty arrays differ from unknown values. UI explicitly states when no tasks exist and does not present missing attributes as known.
+
+### Validation and provenance
+
+Server validates shape, types, extra fields, size and literal excerpt presence. String matching is necessary but insufficient: semantics (attachment of deadline and assignee to the correct task) are addressed by prompt, tests and human review. Invalid or incomplete output is not presented as valid; specific rejection/repair policy remains to be refined.
+
+Users can edit the brief and add/remove tasks. Mark edited items without calling the LLM again. Original excerpt can remain as historical evidence of the original claim, not proof of changed wording; manually added items can have no excerpt. Save and export the final user-owned result with provenance. The exact per-item provenance schema and validation of manual entries are the next technical contract.
+
+### Archive record (application metadata)
+
+| Field | Purpose |
+| --- | --- |
+| id | server-generated unique record ID |
+| userId | owner from verified session |
+| title | user-provided title (fallback to be defined) |
+| createdAt | analysis time |
+| savedAt | explicit save time |
+| expiresAt | retention deadline |
+| model | actual provider/model, never credentials |
+| editedByUser | record-level edit flag in addition to per-item markings |
+| schemaVersion | format version |
+| result | single final brief, including excerpts and flags |
+
+Do not store the full transcript, BYOK keys or three duplicate PDF/DOCX/MD files. Only an authenticated user explicitly creates an archive record. Save the current final result, not automatically the original answer. Guest results are temporary and exportable. Editing already archived records was not agreed.
+
+### Retention
+
+Agreed: 30 days from saving; notify 3 days before expiry in account and via email; extend by 30 days from current expiresAt; delete at expiry without renewal. Access, manual delete and re-export are available before expiry.
+
+Proposed technical contract (confirm before implementation): UTC timestamps, deny access to expired entries even if cleanup job is delayed, atomic extension of unexpired entries only, retryable job without systematic notification duplicates, verify physical deletion and account for backups/host retention. Scheduler and email are not yet verified.

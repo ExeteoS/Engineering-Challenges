@@ -1,0 +1,99 @@
+# Продуктовая спецификация / Product specification
+
+**MB-001 · Revision 0.1 · 2026-12-21**  
+**RU** — каноническая версия / **EN** — synchronized translation.  
+[Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
+
+## Русская версия
+
+### Цель и границы
+
+Перевести неструктурированный текст встречи в проверяемый протокол. Модель анализирует, а не принимает решения за людей. Основа — требования тестового задания (пересказ; без данных нанимателя). Статус требований ниже: принято; реализация и проверки пока не выполнены.
+
+### Обязательное ядро задания
+
+| ID | Требование |
+| --- | --- |
+| MB-01 | Поле расшифровки и кнопка обработки. Пустая строка и пробельный ввод: понятное уведомление, фокус на поле, запрос не уходит на сервер. |
+| MB-02 | Клиент передаёт текст backend; backend обращается к реальной фронтирной модели OpenAI, Anthropic или DeepSeek и возвращает структурированный результат. |
+| MB-03 | При запросе виден индикатор загрузки; повторное нажатие не порождает параллельный запрос. |
+| MB-04 | Резюме и задачи представлены раздельно; при отсутствии задач отображается явное сообщение. |
+| MB-05 | Ответственные и сроки только явно установленные для конкретной задачи. Общий срок выпуска не является сроком отдельной задачи. |
+| MB-06 | При ошибке — понятное предупреждение и возможность повторить запрос; исходный текст сохраняется в текущем рабочем сеансе. |
+| MB-07 | Публично проверяемое развёртывание, исходники, README (запуск, зависимости, переменные окружения, решения, ограничения и улучшения), видео с включённой камерой и объяснением продукта. |
+
+### Согласованные расширения
+
+| ID | Требование |
+| --- | --- |
+| MB-08 | Тёмный графитовый интерфейс с мягким янтарным акцентом, кратким объяснением приложения, трёхколоночным рабочим пространством и широким блоком задач ниже. |
+| MB-09 | Третья колонка: принятые договорённости и нерешённые вопросы раздельно. Не выдавать предложения за решения. |
+| MB-10 | План задач: несколько ответственных, исходная формулировка срока, последовательность лишь если явно определена разговором; неизвестное не подменять догадкой. |
+| MB-11 | Гость анализирует, исправляет и скачивает результат без регистрации; постоянный архив отсутствует. |
+| MB-12 | Вход/регистрация по электронной почте; зарегистрированный пользователь имеет личный архив и все гостевые возможности. |
+| MB-13 | Сохранение только по явной команде пользователя. Храним структурированный результат и подтверждающие фрагменты, но не полный исходный текст и не три отдельные копии файла. |
+| MB-14 | Хранение 30 дней; уведомление за 3 дня; при отсутствии продления удаление по окончании срока. Продлить на 30 дней от текущей даты окончания; ручное удаление и экспорт в любое время до истечения. Уведомления в ЛК и по email. |
+| MB-15 | Пользователь может редактировать протокол, добавлять и удалять задачи перед сохранением или экспортом; правки не вызывают LLM. |
+| MB-16 | Для договорённостей и задач — раскрываемые исходные фрагменты. Проверка буквального присутствия в тексте; правки помечаются, цитата не представляется подтверждением изменённого текста. |
+| MB-17 | PDF, DOCX, Markdown формируются из единого итогового результата; повторный экспорт из архива без вызова модели. |
+| MB-18 | Гостевой режим через OpenRouter с бесплатной моделью семейства DeepSeek, при подтверждении доступности подходящей фронтирной модели; BYOK для собственных ключей. Ollama — позднее, не обязательство первой версии. |
+
+### Сценарий и состояния
+
+Открыть → вставить текст → проверить ввод → обработка → результат или ошибка → ручная проверка/редактирование → экспорт и, если есть авторизованная сессия, явное сохранение. У гостя архив недоступен. Архив: открыть → повторно экспортировать, продлить или удалить. При истечении — доступ прекращается и запись удаляется.
+
+### Не входит в принятую базу
+
+Аудиораспознавание, загрузка аудио, автоматическая отправка поручений, планирование сроков, интеграции с CRM, многопользовательское редактирование, хранение полных расшифровок, персональные API-ключи в базе. Не реализовывать без отдельного согласования.
+
+### Открытые решения
+
+Точный способ email-входа (OTP/ссылка/пароль), ограничения длины текста и гостевых запросов, конкретный публичный модельный маршрут, доступность бесплатного хостинга/SMTP/планировщика, срок ожидания запроса и правила повторной попытки, лицензия публичных исходников. Сохранение изменений уже архивированной записи отдельно не согласовано; в первой версии не обещается.
+
+---
+
+## English version
+
+### Objective and boundaries
+
+Transform unstructured meeting text into a verifiable brief. The model analyzes; it does not make decisions on behalf of participants. The assignment requirements below are paraphrased without employer data. Requirements are agreed; implementation and testing are pending.
+
+### Mandatory assignment core
+
+| ID | Requirement |
+| --- | --- |
+| MB-01 | Transcript input and analyze button. Empty or whitespace-only input produces a clear notice and focus; no server request. |
+| MB-02 | Client delivers text to backend; backend calls a real frontier OpenAI, Anthropic or DeepSeek model and returns structured output. |
+| MB-03 | Visible loading indicator; repeated activation must not cause parallel duplicate requests. |
+| MB-04 | Separate summary and tasks; explicitly state when no tasks were discussed. |
+| MB-05 | Assignees and deadlines only when explicitly stated for the particular task. A global release date is not a task deadline. |
+| MB-06 | Clear errors and retry; retain the transcript in the current working session. |
+| MB-07 | Publicly testable deployment, source code, README (setup, dependencies, environment, decisions, limitations and improvements), and webcam-on video explaining the product. |
+
+### Agreed extensions
+
+| ID | Requirement |
+| --- | --- |
+| MB-08 | Dark graphite interface with soft amber accents, concise product explanation, three workspace columns and full-width tasks below. |
+| MB-09 | Third column: agreements and unresolved questions, distinguished from one another. Do not treat proposals as decisions. |
+| MB-10 | Several assignees, original deadline wording, sequence only if explicitly established; do not infer missing information. |
+| MB-11 | Guests can analyze, edit and export without registration; no persistent archive. |
+| MB-12 | Email registration/sign-in; authenticated users have a personal archive and all guest capabilities. |
+| MB-13 | Save only on explicit action. Store structured results and supporting excerpts, not the full transcript or three separate copies of the export. |
+| MB-14 | 30-day retention; notify 3 days before expiry; delete at expiry unless extended. Extend by 30 days from the existing expiry; manual delete/export at any time before expiry. In-account and email notifications. |
+| MB-15 | User can edit the brief, add and remove tasks before saving or exporting; edits do not invoke the LLM. |
+| MB-16 | Expandable original excerpts for agreements and tasks. Verify literal presence in transcript; mark edits, and do not represent old quotes as proof of edited text. |
+| MB-17 | PDF, DOCX and Markdown generated from a single final result; re-export archived records without calling the model. |
+| MB-18 | Guest access via a free DeepSeek-family OpenRouter model, subject to confirming an appropriate frontier model and availability; BYOK for personal keys. Ollama is a later option, not a first-version commitment. |
+
+### Flow and states
+
+Open → enter text → validate → processing → result or error → human review/edit → export and, with an authenticated session, explicit save. Guest archive is unavailable. Archive: open → re-export, extend or delete. At expiry access stops and the record is deleted.
+
+### Outside agreed baseline
+
+Audio transcription/upload, automatic task dispatch, invented scheduling, CRM integrations, collaborative editing, full transcript persistence, or personal API-key storage. Do not implement without approval.
+
+### Open decisions
+
+Exact email authentication method (OTP/link/password), input and guest quotas, specific public model route, free hosting/SMTP/scheduler availability, request timeouts and retry details, and public source license. Editing an already archived record was not separately agreed and is not promised for version one.
