@@ -562,6 +562,37 @@ button[disabled] {
   word-wrap: break-word;
 }
 
+/* Кнопка повторной попытки */
+.transcript__retry-button {
+  margin-top: var(--space-2);
+  align-self: flex-start;
+}
+
+/* Заблокированные элементы во время обработки */
+.panel__textarea[disabled] {
+  background-color: var(--color-surface);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Расшифровка: сообщения об ошибке обработки */
+.transcript__processing-error {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-hover);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.transcript__processing-error-text {
+  margin: 0;
+}
+
 /* Скрытые метки для доступности */
 .visually-hidden {
   position: absolute;

@@ -1,12 +1,8 @@
 import AppHeader from "../components/AppHeader";
-import TranscriptPanel from "../components/TranscriptPanel";
-import SummaryPanel from "../components/SummaryPanel";
-import DecisionsPanel from "../components/DecisionsPanel";
-import ActionPlan from "../components/ActionPlan";
-import ResultToolbar from "../components/ResultToolbar";
+import MeetingWorkspace from "../components/MeetingWorkspace";
 
-// Страница Meeting Brief — статический визуальный каркас.
-// Композиция функциональных областей без бизнес-логики.
+// Страница Meeting Brief — серверный компонент.
+// Рабочая область инкапсулирована в клиентском компоненте MeetingWorkspace.
 export default function HomePage() {
   return (
     <main className="page">
@@ -17,13 +13,7 @@ export default function HomePage() {
           договорённости и план действий.
         </p>
       </section>
-      <div className="workspace">
-        <TranscriptPanel />
-        <SummaryPanel />
-        <DecisionsPanel />
-      </div>
-      <ActionPlan />
-      <ResultToolbar />
+      <MeetingWorkspace />
     </main>
   );
 }
