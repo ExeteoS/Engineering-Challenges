@@ -131,3 +131,294 @@ a {
   color: var(--color-accent);
   text-decoration: underline;
 }
+
+/* Шапка приложения */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 769px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.app-header__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-accent);
+}
+
+.app-header__tagline {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.app-header__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.app-header__control-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-header__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.app-header__select,
+.app-header__button {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-text-muted);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-header__button--accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Краткое описание назначения */
+.introduction {
+  margin: var(--space-4) 0;
+}
+
+.introduction__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+/* Рабочая область: три колонки на широком экране, одна — на узком */
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.workspace > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Базовая карточка панели */
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.panel__title {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.panel__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.panel__hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.panel__textarea {
+  width: 100%;
+  min-height: 200px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  padding: var(--space-2);
+  resize: vertical;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.panel__textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-color: var(--color-focus);
+  border-width: 1px;
+}
+
+.panel__button {
+  width: 100%;
+  background-color: var(--color-accent);
+  border: none;
+  color: var(--color-background);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-base);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.panel__button:not(:disabled) {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.panel__button:not(:disabled):hover {
+  background-color: #C99A3C;
+}
+
+.panel__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.panel__empty-text {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+}
+
+/* Панель договорённостей и вопросов: два блока side by side */
+.decisions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+/* Кнопки без функции (неактивные) */
+button[disabled] {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Панель действий с результатом */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.toolbar__note {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.toolbar__button {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: not-allowed;
+}
+
+.toolbar__button[disabled] {
+  opacity: 0.6;
+}
+
+/* Таблица плана действий */
+.panel--action-plan {
+  overflow-x: auto;
+}
+
+.action-plan__table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+
+.action-plan__table th,
+.action-plan__table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.action-plan__table th {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.action-plan__table tr:last-child td {
+  border-bottom: none;
+}
+
+.action-plan__empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Скрытые метки для доступности */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
