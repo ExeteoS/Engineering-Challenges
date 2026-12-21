@@ -1,0 +1,22 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+
+# Environment and secrets
+.env*
+!.env.example
+
+# Generated TypeScript files
+next-env.d.ts
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Test output
+/coverage/
+/test-results/
+/playwright-report/

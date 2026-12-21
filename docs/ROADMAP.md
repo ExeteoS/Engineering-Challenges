@@ -11,7 +11,7 @@
 | Этап | Результат / критерий завершения | Обучение | Статус |
 | --- | --- | --- | --- |
 | F0 | Согласованные требования, архитектура, дизайн-направление, документация | декомпозиция, критерии | SPECIFICATION |
-| F1 | Воспроизводимый bootstrap Next.js/TS, инструкция запуска, env template, Git baseline | Node.js, npm, TS, структура файлов | PLANNED |
+| F1 | Воспроизводимый bootstrap Next.js/TS, инструкция запуска, env template, Git baseline | Node.js, npm, TS, структура файлов | LOCALLY VERIFIED |
 | F2 | Три колонки + план; пустой ввод, загрузка, ошибка, повтор на тестовых данных | React, события, CSS, state | PLANNED |
 | F3 | Серверный маршрут, единый JSON, адаптеры и валидация; тесты без ключа | HTTP, async, JSON, контракт | PLANNED |
 | F4 | Реальный вызов подтверждённой фронтирной DeepSeek через OpenRouter, бесплатный гостевой режим, BYOK | LLM adapter, промпты, границы | PLANNED |
@@ -27,7 +27,7 @@
 
 | ID | Вопрос | Этап |
 | --- | --- | --- |
-| O-01 | Pin Next.js/Node/deps, точный scaffold; перенос только подходящих частей частного черновика | F1 |
+| O-01 | RESOLVED: версии закреплены, создан новый каркас без переноса черновика | F1 |
 | O-02 | Подтвердить компоненты UI, конечную палитру, адаптивность | F2 |
 | O-03 | Машинная схема, происхождение правок, длина ввода, таймауты и ошибки | F3 |
 | O-04 | Реальная доступность бесплатной DeepSeek модели OpenRouter и условия, публичная квота и защита от исчерпания; BYOK-провайдеры/выбор модели | F4 |
@@ -51,7 +51,7 @@
 | Stage | Deliverable / exit criterion | Learning | Status |
 | --- | --- | --- | --- |
 | F0 | Agreed requirements, architecture, design direction and documentation | decomposition, acceptance | SPECIFICATION |
-| F1 | Reproducible Next.js/TS bootstrap, setup, env template, Git baseline | Node.js, npm, TS, file structure | PLANNED |
+| F1 | Reproducible Next.js/TS bootstrap, setup, env template, Git baseline | Node.js, npm, TS, file structure | LOCALLY VERIFIED |
 | F2 | Three columns + action plan; empty, loading, error, retry with test data | React, events, CSS, state | PLANNED |
 | F3 | Server route, shared JSON, adapters and validation; tests without key | HTTP, async, JSON, contracts | PLANNED |
 | F4 | Real call to confirmed frontier DeepSeek via OpenRouter, free guest mode, BYOK | LLM adapters, prompting, boundaries | PLANNED |
@@ -67,7 +67,7 @@ First complete the assignment core (F1–F4), then extensions. If budget/infrast
 
 | ID | Question | Stage |
 | --- | --- | --- |
-| O-01 | Pin Next.js/Node/deps and scaffold; transfer only appropriate parts of private draft | F1 |
+| O-01 | RESOLVED: versions pinned; fresh scaffold created without importing the draft | F1 |
 | O-02 | Confirm UI components, final palette and responsiveness | F2 |
 | O-03 | Machine schema, edit provenance, size limits, timeout and errors | F3 |
 | O-04 | Verify free DeepSeek route via OpenRouter, terms, public quota and abuse protection; BYOK providers/model selection | F4 |

@@ -1,7 +1,7 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** Specification accepted · Implementation and public demo pending.
+**Status / Статус:** F1 locally verified · Product implementation pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
 
@@ -11,7 +11,7 @@ Meeting Brief преобразует текстовую расшифровку �
 
 **Инженерный кейс:** самостоятельное тестовое задание для Junior Fullstack. Обязательное ядро — серверное обращение к реальной модели OpenAI, Anthropic или DeepSeek, корректная валидация, состояние загрузки, обработка ошибок и честное выделение задач. Дополнения — авторский интерфейс, human-in-the-loop, provenance, архив и экспорт.
 
-**Статус:** функциональные решения и базовый стек согласованы. Исходный код окончательной версии, тесты, интеграция OpenRouter и публичное развёртывание ещё не представлены в этой ветке. Ранее подготовленный закрытый черновик — только отправная точка, не подтверждение готовности продукта. Бесплатный публичный режим планируется, его доступность и лимиты предстоит проверить.
+**Статус:** функциональные решения и базовый стек согласованы. Технический каркас Next.js создан и проверен локально. Функциональная реализация, интеграционные тесты, OpenRouter и публичное развёртывание предстоят. Ранее подготовленный закрытый черновик — только отправная точка, не подтверждение готовности продукта. Бесплатный публичный режим планируется, его доступность и лимиты предстоит проверить.
 
 ## English version
 
@@ -19,7 +19,7 @@ Meeting Brief transforms a meeting transcript into a structured brief: summary, 
 
 **Engineering case:** an independent Junior Fullstack technical assignment. The required core is a server-side call to a real OpenAI, Anthropic or DeepSeek model, input validation, loading and error recovery, and faithful action-item extraction. Extensions include an original UI, human-in-the-loop review, provenance, archive and export.
 
-**Status:** functional decisions and the base stack are agreed. Final implementation, tests, OpenRouter integration and public deployment are not yet present on this branch. A previously prepared private draft is a reference, not proof of product readiness. Free public access is planned; availability and limits require verification.
+**Status:** functional decisions and the base stack are agreed. The Next.js foundation is locally verified. Product implementation, integration tests, OpenRouter and public deployment are pending. A previously prepared private draft is a reference, not proof of product readiness. Free public access is planned; availability and limits require verification.
 
 ## Документация / Documentation
 
@@ -33,10 +33,27 @@ Meeting Brief transforms a meeting transcript into a structured brief: summary, 
 | [TEST-PLAN](docs/TEST-PLAN.md) | Приёмка и проверка / Acceptance and verification |
 | [AGENTS](AGENTS.md) | Правила работы / Agent rules |
 
+[F1 Bootstrap — инженерный отчёт / Engineering report](docs/F1-BOOTSTRAP.md)
+
 ## Запуск / Running
 
-Пока только спецификации. Инструкция запуска, список переменных окружения, фактическое время разработки, инструменты и результаты проверок будут добавлены после реализации. Не требуется API-ключ для чтения документации.
+```bash
+npm ci
+npm run dev
+```
 
-Specifications only at this stage. Setup, environment variables, actual development time, tools and verification results will be documented after implementation. No API key is required to read these documents.
+Production build:
+
+```bash
+npm run build
+npm run start
+```
+
+Type checking: `npm run typecheck`.
+
+
+Для запуска необходим Node.js 22.x. На этапе F1 API-ключи не требуются. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
+
+Node.js 22.x is required. No API keys are needed at F1. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
 
 **Автор / Author:** Yaroslav (ExeteoS) Bogdanovich. AI-assisted engineering; implementation and validation claims will be supported by evidence.

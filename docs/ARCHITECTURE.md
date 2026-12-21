@@ -8,7 +8,7 @@
 
 ### Принятый технологический стек
 
-Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Точные версии зависимостей — после bootstrap. Ollama не часть обязательной поставки.
+Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Версии зависимостей F1 закреплены в `package.json` и `package-lock.json`. Ollama не часть обязательной поставки.
 
 Модульный монолит: одно веб-приложение с серверными API и независимыми по ответственности модулями. Черновик Sites/Vinext — референс, не финальный стек и не публикуемый код.
 
@@ -83,7 +83,7 @@ docs/                # спецификации и evidence
 
 ### Agreed stack
 
-Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. Pin dependency versions at bootstrap. Ollama is not part of mandatory delivery.
+Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. F1 dependency versions are pinned in `package.json` and `package-lock.json`. Ollama is not part of mandatory delivery.
 
 A modular monolith: one web application with server APIs and separation by responsibility. The private Sites/Vinext draft is a reference, not the final stack or published source.
 
