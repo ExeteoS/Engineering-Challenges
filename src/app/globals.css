@@ -284,6 +284,37 @@ a {
   border-width: 1px;
 }
 
+/* Состояние ошибки поля ввода: обозначение через цвет и текст, не только через цвет */
+.panel__textarea--error {
+  border-color: var(--color-error);
+}
+
+.panel__textarea--error:focus-visible {
+  outline-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Сообщение об ошибке под полем ввода */
+.panel__error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* Сообщение о готовности текста к обработке */
+.panel__ready {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Обёртка формы внутри панели */
+.panel__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .panel__button {
   width: 100%;
   background-color: var(--color-accent);
