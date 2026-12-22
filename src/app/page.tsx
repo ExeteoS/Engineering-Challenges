@@ -1,8 +1,8 @@
 import AppHeader from "../components/AppHeader";
-import MeetingWorkspace from "../components/MeetingWorkspace";
+import MockMeetingWorkspace from "../components/MockMeetingWorkspace";
 
 // Страница Meeting Brief — серверный компонент.
-// Рабочая область инкапсулирована в клиентском компоненте MeetingWorkspace.
+// Единственное изменение относительно baseline: MeetingWorkspace заменён на MockMeetingWorkspace.
 export default function HomePage() {
   return (
     <main className="page">
@@ -13,7 +13,7 @@ export default function HomePage() {
           договорённости и план действий.
         </p>
       </section>
-      <MeetingWorkspace />
+      <MockMeetingWorkspace />
     </main>
   );
 }
