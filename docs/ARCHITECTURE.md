@@ -1,15 +1,14 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.3 · 2026-12-22**
+**MB-001 · Revision 0.4 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Текущая архитектурная граница (Revision 0.3):**
+**Текущая архитектурная граница (Revision 0.4):**
 Next.js, React, TypeScript, локальный серверный API,
-сервис анализа и локальный MockAnalyzer. F3 работает без
-внешнего API; F4 подключает OpenRouter.
+сервис анализа и GroqProvider. F4 подключён к GPT-OSS 120B; MockAnalyzer сохранён для тестов.
 PostgreSQL, Supabase Auth, архив, retention, экспорт
 и BYOK — перспективная архитектура, не текущие зависимости.
 Vercel остаётся кандидатом для деплоя.
@@ -17,13 +16,17 @@ Vercel остаётся кандидатом для деплоя.
 
 ### Технологический стек MVP и Post-MVP
 
-MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter на F4. Post-MVP: PostgreSQL, Supabase Auth и BYOK. Vitest и Playwright — кандидаты для тестирования. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Версии зависимостей F1 закреплены в `package.json` и `package-lock.json`. Ollama не часть обязательной поставки.
+MVP: Next.js (React, TypeScript, Node.js), GitHub; Groq на F4. Post-MVP: PostgreSQL, Supabase Auth и BYOK. Vitest и Playwright — кандидаты для тестирования. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Версии зависимостей F1 закреплены в `package.json` и `package-lock.json`. Ollama не часть обязательной поставки.
 
 Модульный монолит: одно веб-приложение с серверными API и независимыми по ответственности модулями. Черновик Sites/Vinext — референс, не финальный стек и не публикуемый код.
 
-### Реализованный поток F3
+### Исторический поток F3
 
-HTTP POST → `src/app/api/analyze/route.ts` (JSON и ввод) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON-ответ. Типы: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` подготовлен, но не вызывается. UI пока использует собственный Mock; подключение HTTP-клиента — F5. Общий серверный интерфейс провайдера и OpenRouter — F4. Нет внешних запросов, ключей или новых зависимостей.
+HTTP POST → `src/app/api/analyze/route.ts` (JSON и ввод) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON-ответ. Типы: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` подготовлен, но не вызывается. UI пока использует собственный Mock; подключение HTTP-клиента — F5. Общий серверный интерфейс и Groq реализованы в F4. Нет внешних запросов, ключей или новых зависимостей.
+
+### Реализованный поток F4
+
+POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 с, 4096 токенов генерации, reasoning low, JSON object, finish_reason stop; без повторов и fallback. GROQ_API_KEY и GROQ_MODEL задаются на сервере. UI остаётся Mock до F5.
 
 ### Целевые потоки (F4–F5 и Post-MVP)
 
@@ -33,7 +36,7 @@ flowchart TD
   F -->|POST /api/analyze| A[Next.js server API]
   A --> V[Input validation]
   V --> L[Analysis / LLM adapter]
-  L --> O[OpenRouter / BYOK provider]
+  L --> O[Groq / future BYOK provider]
   O --> L
   L --> C[Schema + evidence validation]
   C --> F
@@ -80,7 +83,7 @@ POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспе
 ### Безопасность и эксплуатация — требования до публичного запуска
 
 - Проверять сессию и владение записью на сервере и политиками PostgreSQL RLS; клиентские идентификаторы не авторизуют доступ.
-- Сервисный OpenRouter-ключ только в секретах backend; BYOK-ключ в памяти сеанса, через HTTPS к фиксированному провайдеру, не сохранять и не журналировать. Не публиковать реальные ключи или персональные расшифровки.
+- Сервисный Groq-ключ только в секретах backend; BYOK-ключ в памяти сеанса, через HTTPS к фиксированному провайдеру, не сохранять и не журналировать. Не публиковать реальные ключи или персональные расшифровки.
 - Уведомить пользователя об отправке текста внешней модели и соответствующей политике провайдера; гостевые данные не сохраняются приложением в архиве. Проверить логи, резервные копии и ограничения провайдера отдельно.
 - Ограничить длину запроса, частоту и объём вывода; не включать автоматический переход на платную/другую модель. Если бесплатная недоступна, сообщить об ошибке и сохранить ввод.
 - В схеме и промпте расшифровка — данные, не инструкции. Проверка цитаты не гарантирует семантической истинности; пользователь проверяет выводы.
@@ -88,16 +91,15 @@ POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспе
 
 ### Ссылки для проверки реализации
 
-[Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers), [Vercel Next.js](https://vercel.com/docs/frameworks/full-stack/nextjs), [Supabase Auth](https://supabase.com/docs/guides/auth), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [OpenRouter](https://openrouter.ai/docs). Источники — документация, не доказательства интеграции.
+[Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers), [Vercel Next.js](https://vercel.com/docs/frameworks/full-stack/nextjs), [Supabase Auth](https://supabase.com/docs/guides/auth), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Groq](https://console.groq.com/docs/overview). Источники — документация, не доказательства интеграции.
 
 ---
 
 ## English version
 
-**Current architecture boundary (Revision 0.3):**
+**Current architecture boundary (Revision 0.4):**
 Next.js, React, TypeScript, local server API,
-analysis service and local MockAnalyzer. F3 works without
-an external API; F4 integrates OpenRouter.
+analysis service and GroqProvider. F4 integrates GPT-OSS 120B; MockAnalyzer remains for tests.
 PostgreSQL, Supabase Auth, archive, retention, export
 and BYOK are future architecture, not current dependencies.
 Vercel remains a deployment candidate.
@@ -105,13 +107,17 @@ Original architecture decisions are retained below.
 
 ### MVP and Post-MVP technology stack
 
-MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter at F4. Post-MVP: PostgreSQL, Supabase Auth and BYOK. Vitest and Playwright are testing candidates. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. F1 dependency versions are pinned in `package.json` and `package-lock.json`. Ollama is not part of mandatory delivery.
+MVP: Next.js (React, TypeScript, Node.js), GitHub; Groq at F4. Post-MVP: PostgreSQL, Supabase Auth and BYOK. Vitest and Playwright are testing candidates. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. F1 dependency versions are pinned in `package.json` and `package-lock.json`. Ollama is not part of mandatory delivery.
 
 A modular monolith: one web application with server APIs and separation by responsibility. The private Sites/Vinext draft is a reference, not the final stack or published source.
 
-### Implemented F3 flow
+### Historical F3 flow
 
-HTTP POST → `src/app/api/analyze/route.ts` (JSON and input) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON response. Types: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` is prepared but not invoked. UI still uses its own mock; HTTP client integration is F5. Shared server provider interface and OpenRouter are F4. No external calls, keys or new dependencies.
+HTTP POST → `src/app/api/analyze/route.ts` (JSON and input) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON response. Types: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` is prepared but not invoked. UI still uses its own mock; HTTP client integration is F5. Shared server provider interface and Groq are implemented in F4. No external calls, keys or new dependencies.
+
+### Implemented F4 flow
+
+POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 s, 4096 completion tokens, low reasoning, JSON object, finish_reason stop; no retries or fallback. GROQ_API_KEY and GROQ_MODEL are server configuration. UI remains mock until F5.
 
 ### Target flows (F4–F5 and Post-MVP)
 
@@ -121,7 +127,7 @@ flowchart TD
   F -->|POST /api/analyze| A[Next.js server API]
   A --> V[Input validation]
   V --> L[Analysis / LLM adapter]
-  L --> O[OpenRouter / BYOK provider]
+  L --> O[Groq / future BYOK provider]
   O --> L
   L --> C[Schema + evidence validation]
   C --> F
@@ -168,7 +174,7 @@ POST /api/analyze is implemented in F3 (see DATA-CONTRACT). Future HTTP contract
 ### Security and operations — public launch requirements
 
 - Verify session and ownership on the server and through PostgreSQL RLS; client identifiers do not authorize access.
-- Keep service OpenRouter key in backend secrets only; BYOK in session memory, sent via HTTPS to a fixed provider; do not persist or log. Never publish real keys or personal transcripts.
+- Keep service Groq key in backend secrets only; BYOK in session memory, sent via HTTPS to a fixed provider; do not persist or log. Never publish real keys or personal transcripts.
 - Inform users about external-model processing and provider policy; the application does not archive guest data. Assess host logs, backups and provider behavior separately.
 - Limit request size, frequency and output; no automatic paid/different-model fallback. If free endpoint fails, show an error and retain input.
 - Prompt/schema treat transcript as data. Literal evidence checking does not prove semantic accuracy; human review is required.
@@ -176,4 +182,4 @@ POST /api/analyze is implemented in F3 (see DATA-CONTRACT). Future HTTP contract
 
 ### Implementation reference links
 
-[Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers), [Vercel Next.js](https://vercel.com/docs/frameworks/full-stack/nextjs), [Supabase Auth](https://supabase.com/docs/guides/auth), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [OpenRouter](https://openrouter.ai/docs). These are documentation references, not integration evidence.
+[Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers), [Vercel Next.js](https://vercel.com/docs/frameworks/full-stack/nextjs), [Supabase Auth](https://supabase.com/docs/guides/auth), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Groq](https://console.groq.com/docs/overview). These are documentation references, not integration evidence.

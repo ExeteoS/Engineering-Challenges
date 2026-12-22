@@ -1,18 +1,20 @@
 # Визуальная система / Design system
 
-**MB-001 · Revision 0.2 · 2026-12-22**
+**MB-001 · Revision 0.4 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.2):** сохранить текущую
+**Границы MVP (Revision 0.4):** сохранить текущую
 компоновку, состояния ввода, обработки, результата и ошибки.
 Настройки модели, вход, ЛК, редактирование, сохранение
 и экспорт отложены. Неактивные элементы и Mock-панель
 исключить из публичного интерфейса на F5.
 Ниже сохранена перспективная визуальная спецификация.
 Полная мобильная приёмка и аудит доступности не подтверждены.
+
+F4: серверный Groq API проверен локально; UI пока Mock. На F5 заменить Mock-панель реальным клиентом, убрать неработающие настройки/вход/экспорт, уведомить об отправке текста внешней модели. Не обещать архив или экспорт.
 
 ### Согласованное направление
 
@@ -57,13 +59,15 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 
 ## English version
 
-**MVP scope (Revision 0.2):** retain the current layout,
+**MVP scope (Revision 0.4):** retain the current layout,
 input, processing, result and error states.
 Model settings, sign-in, account, editing, saving
 and export are deferred. Remove unavailable controls
 and the mock panel from the public UI at F5.
 The future visual specification is retained below.
 Full mobile acceptance and accessibility audit are unverified.
+
+F4: Groq backend locally verified; UI remains mock. At F5 replace mock panel with real client, remove unavailable settings/sign-in/export, disclose external model processing. Do not promise archive or export.
 
 ### Agreed direction
 

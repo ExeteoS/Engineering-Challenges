@@ -1,7 +1,7 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F2.1–F2.8 published · Mock UI verified · Backend pending.
+**Status / Статус:** F4 published · Live backend verified locally · UI integration pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
 
@@ -10,15 +10,13 @@
 Meeting Brief преобразует расшифровку встречи в резюме,
 договорённости, открытые вопросы и план действий.
 
-**Статус:** интерфейс реализован и проверен локально на
-детерминированных тестовых данных. Реальная LLM, серверный API
-и публичное развёртывание ещё не реализованы.
+**Статус:** интерфейс проверен на Mock; серверный API с Groq и GPT-OSS 120B проверен на двух реальных сценариях. Подключение UI (F5) и публичный деплой (F6) ещё не выполнены.
 
 **Инженерный кейс:** тестовое задание для Junior Fullstack.
 Требуется реальная фронтирная модель OpenAI, Anthropic или DeepSeek.
 
 **MVP:** анализ без регистрации, серверная интеграция подходящей
-бесплатной DeepSeek через OpenRouter при подтверждении доступности,
+модели GPT-OSS 120B через Groq; бесплатная квота аккаунта ещё не подтверждена,
 валидация, обработка ошибок, публичный деплой и видео с камерой.
 
 **Post-MVP:** редактирование, экспорт, авторизация, архив,
@@ -32,15 +30,13 @@ Meeting Brief преобразует расшифровку встречи в р
 Meeting Brief transforms a meeting transcript into a summary,
 agreements, open questions and an action plan.
 
-**Status:** the UI is implemented and locally verified with
-deterministic test data. Live LLM integration, server API
-and public deployment remain pending.
+**Status:** the UI is mock-verified; the Groq/GPT-OSS 120B backend passed two live scenarios locally. UI integration (F5) and public deployment (F6) remain pending.
 
 **Engineering case:** a Junior Fullstack technical assignment.
 A real frontier OpenAI, Anthropic or DeepSeek model is required.
 
 **MVP:** analysis without registration, server-side integration
-of an appropriate free DeepSeek via OpenRouter, subject to availability,
+of GPT-OSS 120B via Groq; the account's free quota remains unverified,
 validation, error recovery, public deployment and camera-on video.
 
 **Post-MVP:** editing, export, authentication, archive,
@@ -48,6 +44,10 @@ retention, BYOK and interface localization.
 
 The project demonstrates extensible architecture, separation
 of responsibilities and verifiable AI-assisted development.
+
+**F4:** [implementation `6b681ba`](https://github.com/ExeteoS/Engineering-Challenges/commit/6b681ba786d8fcab8920a56f3c2a35de9c6fe407). OpenRouter authorization was blocked; the owner approved Groq as an alternative. GPT-OSS is an OpenAI model, but frontier-model compliance is not established.
+
+Авторизация OpenRouter заблокирована; владелец согласовал Groq. GPT-OSS относится к OpenAI, но соответствие требованию фронтирной модели не подтверждено.
 
 ## Документация / Documentation
 
@@ -67,7 +67,9 @@ of responsibilities and verifiable AI-assisted development.
 
 ```bash
 npm ci
-npm run dev
+cp -n .env.example .env.local
+# Set GROQ_API_KEY in .env.local using your editor.
+npm run dev -- --hostname 127.0.0.1
 ```
 
 Production build:
@@ -80,8 +82,8 @@ npm run start
 Type checking: `npm run typecheck`.
 
 
-Для запуска необходим Node.js 22.x. Для текущего Mock-режима API-ключи не требуются. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
+Для запуска необходим Node.js 22.x. Для Mock UI ключ не нужен; для POST /api/analyze необходим собственный Groq API-ключ. Не публикуйте .env.local. Текст отправляется внешнему провайдеру. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
 
-Node.js 22.x is required. No API keys are needed for the current mock mode. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
+Node.js 22.x is required. The mock UI needs no key; POST /api/analyze requires your own Groq API key. Never publish .env.local. Transcripts are sent to an external provider. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
 
 **Автор / Author:** Yaroslav (ExeteoS) Bogdanovich. AI-assisted engineering; implementation and validation claims will be supported by evidence.

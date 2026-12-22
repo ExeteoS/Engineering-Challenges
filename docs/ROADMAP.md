@@ -1,6 +1,6 @@
 # Дорожная карта / Roadmap
 
-**MB-001 · Revision 0.3 · 2026-12-22**
+**MB-001 · Revision 0.4 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
@@ -14,7 +14,7 @@
 | F1 | Проверенный bootstrap | Node.js, TypeScript | PUBLISHED |
 | F2 | UI Foundation: F2.1–F2.8 опубликованы; F2.9 опубликован | React, CSS, state | PUBLISHED |
 | F3 | Локальный API, валидация, сервис анализа, MockAnalyzer, подготовленный промпт, проверка результата и ошибки | HTTP, JSON, contracts | PUBLISHED |
-| F4 | Проверка бесплатной DeepSeek, серверный ключ, OpenRouter adapter, реальный запрос, лимиты и таймауты | LLM integration | PLANNED |
+| F4 | Groq, GPT-OSS 120B, серверный ключ, адаптер, два live-сценария | LLM integration | PUBLISHED |
 | F5 | UI/API интеграция, удаление Mock-панели и неработающих элементов, сквозная приёмка | Integration | PLANNED |
 | F6 | Проверка условий Vercel, публичный деплой, защита ключа и API-лимитов | Deployment | PLANNED |
 | F7 | Финальный README, доказательства, публичная ссылка и видео с камерой | Delivery | PLANNED |
@@ -27,8 +27,8 @@
 | --- | --- | --- |
 | O-01 | RESOLVED: версии закреплены, создан новый каркас без переноса черновика | F1 |
 | O-02 | Окончательная проверка адаптивности | F5 |
-| O-03 | RESOLVED: HTTP-схема, локальные лимиты и ошибки; сетевые таймауты, лимиты сырого тела и интерфейс провайдера остаются на F4–F6 | F3 / F4–F6 |
-| O-04 | Реальная доступность бесплатной DeepSeek модели OpenRouter и условия, публичная квота и защита от исчерпания | F4 |
+| O-03 | RESOLVED: HTTP-схема, локальные лимиты и ошибки; интерфейс и таймаут реализованы F4; сетевые тесты и лимит сырого тела остаются на F6 | F3 / F4–F6 |
+| O-04 | Groq выбран и проверен локально; бесплатная квота аккаунта и защита от исчерпания открыты | F6 |
 | O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | Post-MVP |
 | O-06 | Email OTP/ссылка/пароль, SMTP, проверка бесплатных ограничений Supabase, политики RLS и схема | Post-MVP |
 | O-07 | Планировщик, идемпотентность уведомлений, удаление/резервные копии, поведение гонок | Post-MVP |
@@ -53,6 +53,10 @@
 Не подтверждены автоматизированная проверка конкурентных
 запросов, полная мобильная приёмка, визуальная проверка
 исправленных маркеров заполненной панели и реальная LLM.
+
+### Доказательства F4
+
+`6b681ba`: production build и typecheck PASS; два live-сценария, 6/6 дословных цитат; пустой ввод/невалидный JSON 400, превышение 413, отсутствие ключа PASS по подтверждению владельца. UI ещё Mock. Следующий этап F5. Ограничения — TEST-PLAN.
 
 ### Доказательства F3
 
@@ -91,7 +95,7 @@
 | F1 | Verified bootstrap | Node.js, TypeScript | PUBLISHED |
 | F2 | UI Foundation: F2.1–F2.8 published; F2.9 published | React, CSS, state | PUBLISHED |
 | F3 | Local API, validation, analysis service, MockAnalyzer, prepared prompt, result validation and errors | HTTP, JSON, contracts | PUBLISHED |
-| F4 | Verify free DeepSeek, server key, OpenRouter adapter, live request, quotas and timeouts | LLM integration | PLANNED |
+| F4 | Groq, GPT-OSS 120B, server key, adapter, two live scenarios | LLM integration | PUBLISHED |
 | F5 | UI/API integration, remove mock panel and unavailable controls, end-to-end acceptance | Integration | PLANNED |
 | F6 | Verify Vercel terms, public deployment, key security and API quota protection | Deployment | PLANNED |
 | F7 | Final README, evidence, public link and camera-on video | Delivery | PLANNED |
@@ -104,8 +108,8 @@ First complete the assignment core (F1–F7), then extensions. If budget/infrast
 | --- | --- | --- |
 | O-01 | RESOLVED: versions pinned; fresh scaffold created without importing the draft | F1 |
 | O-02 | Final responsiveness verification | F5 |
-| O-03 | RESOLVED: HTTP schema, local limits and errors; network timeouts, raw body limits and provider interface remain F4–F6 | F3 / F4–F6 |
-| O-04 | Verify free DeepSeek route via OpenRouter, terms, public quota and abuse protection | F4 |
+| O-03 | RESOLVED: HTTP schema, local limits and errors; provider interface and timeout implemented in F4; network tests and raw body limits remain F6 | F3 / F4–F6 |
+| O-04 | Groq selected and locally verified; account free quota and abuse protection remain open | F6 |
 | O-05 | Export libraries, long/multilingual document behavior | Post-MVP |
 | O-06 | Email OTP/link/password, SMTP, Supabase free limits, RLS policies and schema | Post-MVP |
 | O-07 | Scheduler, notification idempotency, deletion/backups and race behavior | Post-MVP |
@@ -130,6 +134,10 @@ and mock checks are confirmed.
 Automated concurrent-request verification, full mobile
 acceptance, populated list-marker visual verification
 and live LLM integration remain unverified.
+
+### F4 evidence
+
+`6b681ba`: production build and typecheck PASS; two live scenarios, 6/6 literal excerpts; blank input/invalid JSON 400, oversized 413, missing key PASS per owner confirmation. UI remains mock. Next: F5. Limits in TEST-PLAN.
 
 ### F3 evidence
 

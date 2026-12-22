@@ -1,12 +1,12 @@
 # Контракт данных / Data contract
 
-**MB-001 · Revision 0.3 · 2026-12-22**
+**MB-001 · Revision 0.4 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.3):** непустая расшифровка,
+**Границы MVP (Revision 0.4):** непустая расшифровка,
 структурированный результат и серверная валидация.
 Модель выбирается серверной конфигурацией.
 Пользовательский выбор модели, BYOK, название архивной
@@ -20,11 +20,11 @@ HTTP-контракт, лимиты и формат sequence закреплен�
 
 Разделять вход запроса, результат модели, проверенный/исправленный протокол и системную архивную запись. Один итоговый протокол используется интерфейсом, архивом и всеми экспортами. Никаких LLM-генерируемых userId, сроков хранения или прав доступа.
 
-Вход MVP: обязательный непустой текст; модель определяется сервером. Выбор модели пользователем и название встречи относятся к Post-MVP; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит текста: 20 000 единиц UTF-16.
+Вход MVP: обязательный непустой текст; модель определяется сервером. Выбор модели пользователем и название встречи относятся к Post-MVP; язык результата по умолчанию соответствует языку встречи. Провайдер Groq фиксирован; GROQ_MODEL задаётся серверным окружением, проверяется наличие значения, отдельного allowlist нет. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит текста: 20 000 единиц UTF-16.
 
 ### HTTP-контракт F3
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. Сетевые ограничения и ограничение сырого HTTP-тела ещё не реализованы. F3 обслуживает только две mock-фикстуры.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. Сетевые ограничения и ограничение сырого HTTP-тела ещё не реализованы. F3 обслуживал две mock-фикстуры; F4 использует реальную модель Groq. Таймаут 30 с, ошибки провайдера/JSON/валидации возвращаются как безопасный HTTP 500.
 
 ### Пример контракта модели (JSON, иллюстрация, не исполняемый тест)
 
@@ -105,7 +105,7 @@ HTTP-контракт, лимиты и формат sequence закреплен�
 
 ## English version
 
-**MVP scope (Revision 0.3):** non-empty transcript,
+**MVP scope (Revision 0.4):** non-empty transcript,
 structured result and server-side validation.
 The model is selected by server configuration.
 User model selection, BYOK, archive title, manual edits,
@@ -118,11 +118,11 @@ Future contracts are retained below.
 
 Separate request input, model output, reviewed/edited brief and system archive record. The same final brief is used by UI, archive and every export. No model-generated userId, retention metadata or access rights.
 
-MVP input: a non-empty transcript is required; the model is selected by the server. User model selection and meeting title are Post-MVP; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Transcript limit: 20,000 UTF-16 code units.
+MVP input: a non-empty transcript is required; the model is selected by the server. User model selection and meeting title are Post-MVP; output language defaults to the meeting language. Groq is fixed; GROQ_MODEL is server-configured and checked for presence, without a separate allowlist. BYOK credentials belong to the session/request, not the brief or archive. Transcript limit: 20,000 UTF-16 code units.
 
 ### F3 HTTP contract
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. Network limits and raw HTTP body limits are not implemented yet. F3 serves only two mock fixtures.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. Network limits and raw HTTP body limits are not implemented yet. F3 served two mock fixtures; F4 uses the live Groq model. Timeout is 30 s; provider/JSON/validation failures return a safe HTTP 500.
 
 ### Model contract example (JSON, illustrative, not an executed test)
 

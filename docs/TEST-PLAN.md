@@ -1,12 +1,12 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.3 · 2026-12-22**
+**MB-001 · Revision 0.4 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Revision 0.3:** обязательные проверки относятся к MVP.
+**Revision 0.4:** обязательные проверки относятся к MVP.
 T09–T13 отложены. Vitest и Playwright остаются кандидатами,
 а не установленными зависимостями. Ручная проверка Mock
 не доказывает корректность реальной модели.
@@ -17,7 +17,7 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 | ID | Требования | Проверка и ожидаемый результат |
 | --- | --- | --- |
 | T01 | MB-01 | Пустое поле и пробелы: уведомление, сетевой вызов отсутствует; сервер отдельно отвергает пустой запрос. |
-| T02 | MB-02, 18 | Послать реальный запрос к выбранной бесплатной подходящей DeepSeek через OpenRouter; показать статус модели/результат, не раскрывать ключ. |
+| T02 | MB-02, 18 | Послать реальный запрос к GPT-OSS 120B через Groq; показать статус модели/результат, не раскрывать ключ. |
 | T03 | MB-03 | Медленный подменённый ответ: loading видим, повторный submit не дублирует запрос. |
 | T04 | MB-04, 05 | Пример «выпуск в пятницу, Аня макет, Борис форма»: две задачи, пятница только в договорённости; у обеих срок отсутствует. |
 | T05 | MB-04, 09 | Встреча без поручений: пустой tasks, явное сообщение; предложения/вопросы не становятся утверждёнными решениями. |
@@ -37,6 +37,10 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 
 Реализация: `d205c1b`, ветка `project/meeting-brief`. Локальные проверки владельца: `npm run typecheck && npm run build` — PASS; `npm run start -- --hostname 127.0.0.1` — PASS. Node с `--experimental-strip-types`: 12/12 регрессионных проверок схемы/цитат и 3/3 границы размера (39999, 40000, 40001). Python urllib: production API 8/8 (две фикстуры, пустой ввод, неверный тип, отсутствующее поле, превышение лимита, неизвестный текст, неверный JSON). Это частичные доказательства T01, T04–T08, не полная приёмка требований. Скрипты выполнялись интерактивно и не сохранены в репозитории. Реальная LLM, инъекции, сетевые ошибки, сквозное отклонение повреждённого ответа и нагрузка не проверены.
 
+### Доказательства F4 (2026-12-22)
+
+Реализация `6b681ba`: typecheck и production build PASS (компиляция 10,4 с); запуск 245 мс. Два live POST /api/analyze: две задачи с несколькими ответственными и зависимостью; встреча без задач, отклонённое предложение и открытый вопрос. 6/6 цитат дословны. Срок «к среде» нормализован до «среда»: MB-10 частично. Пустой ввод и неверный JSON 400, превышение 413; отсутствие ключа PASS по подтверждению владельца. Сетевые отказы, quota, timeout, повреждённый ответ провайдера, английский live, injection, bundle/log audit, мобильная приёмка и бесплатная квота не проверены. Полный нормативный preflight не завершён. UI/API — F5; защита публичной квоты и HTTP-тела — F6. Интерактивные тесты, не сохранённые скрипты.
+
 ### Методика и доказательства
 
 Vitest: чистые функции, контракт и mock HTTP; Playwright: пользовательские состояния и сквозные сценарии. Реальные тесты провайдера/почты/развёртывания отдельно от mock и только при доступе. Проверка retention с управляемыми часами, а не ожиданием месяца. Каждый запуск фиксирует дату, branch/commit, точную команду и фактический результат, ограничения, список changed files. Запросы live — только после согласованного подключения и лимитов. Никаких ключей/личных данных в артефактах.
@@ -50,7 +54,7 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ## English version
 
-**Revision 0.3:** required checks cover the MVP.
+**Revision 0.4:** required checks cover the MVP.
 T09–T13 are deferred. Vitest and Playwright remain candidates,
 not installed dependencies. Manual mock checks do not prove
 live model correctness. F2 evidence is listed in ROADMAP.md.
@@ -60,7 +64,7 @@ live model correctness. F2 evidence is listed in ROADMAP.md.
 | ID | Requirements | Test and expected behavior |
 | --- | --- | --- |
 | T01 | MB-01 | Empty and whitespace: visible notice; no network call; server separately rejects empty input. |
-| T02 | MB-02, 18 | Real request to selected free, appropriate frontier DeepSeek via OpenRouter; show model/result without leaking key. |
+| T02 | MB-02, 18 | Real request to GPT-OSS 120B via Groq; show model/result without leaking key. |
 | T03 | MB-03 | Delayed mocked response: visible loading, duplicate submit does not duplicate request. |
 | T04 | MB-04, 05 | Example “release Friday, Anya mockup, Boris form”: two tasks; Friday only in agreement; both deadlines absent. |
 | T05 | MB-04, 09 | No assignments: empty tasks, explicit message; proposals/questions not promoted to approved decisions. |
@@ -79,6 +83,10 @@ live model correctness. F2 evidence is listed in ROADMAP.md.
 ### F3 evidence (2026-12-22)
 
 Implementation: `d205c1b`, branch `project/meeting-brief`. Owner's local checks: `npm run typecheck && npm run build` — PASS; `npm run start -- --hostname 127.0.0.1` — PASS. Node with `--experimental-strip-types`: 12/12 schema/excerpt regression checks and 3/3 size boundaries (39999, 40000, 40001). Python urllib: production API 8/8 (two fixtures, empty input, wrong type, missing field, oversized input, unknown transcript, invalid JSON). Partial evidence for T01, T04–T08, not full acceptance. Scripts were run interactively and are not retained in the repository. Live LLM, injection, network errors, end-to-end invalid provider output rejection and load remain untested.
+
+### F4 evidence (2026-12-22)
+
+Implementation `6b681ba`: typecheck and production build PASS (compile 10.4 s); startup 245 ms. Two live POST /api/analyze scenarios: two tasks with multiple assignees and dependency; no tasks, rejected proposal and open question. 6/6 literal excerpts. Deadline wording normalized from “by Wednesday” to “Wednesday”: MB-10 partial. Blank input and invalid JSON 400, oversized 413; missing key PASS per owner confirmation. Network failures, quota, timeout, invalid provider output, English live, injection, bundle/log audit, mobile acceptance and free quota untested. Full normative preflight incomplete. UI/API at F5; public quota and raw body protection at F6. Interactive tests, no retained scripts.
 
 ### Method and evidence
 
