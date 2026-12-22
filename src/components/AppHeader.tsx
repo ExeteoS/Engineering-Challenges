@@ -1,5 +1,4 @@
-// Шапка приложения Meeting Brief.
-// Неактивные области явно помечены атрибутом disabled.
+// Шапка приложения и информация о модели MVP.
 export default function AppHeader() {
   return (
     <header className="app-header">
@@ -10,18 +9,9 @@ export default function AppHeader() {
         </p>
       </div>
       <div className="app-header__controls">
-        <div className="app-header__control-group">
-          <label htmlFor="model-select" className="app-header__label">
-            Модель
-          </label>
-          <select id="model-select" disabled className="app-header__select">
-            <option>Выбор модели недоступен</option>
-          </select>
-        </div>
-        <button disabled className="app-header__button">Настройки</button>
-        <button disabled className="app-header__button app-header__button--accent" aria-label="Вход в личный кабинет">
-          Вход
-        </button>
+        <span className="app-header__label">
+          AI · GPT-OSS 120B · Groq
+        </span>
       </div>
     </header>
   );

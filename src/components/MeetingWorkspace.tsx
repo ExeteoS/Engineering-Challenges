@@ -1,5 +1,5 @@
 // Клиентский компонент рабочей области Meeting Brief (MB-01, MB-03, MB-06).
-// Композиция TranscriptPanel, SummaryPanel, DecisionsPanel, ActionPlan, ResultToolbar.
+// Композиция TranscriptPanel, SummaryPanel, DecisionsPanel, ActionPlan.
 // Состояние поднимается сюда через useMeetingAnalysis; данные передаются через props.
 "use client";
 
@@ -9,7 +9,6 @@ import TranscriptPanel from "./TranscriptPanel";
 import SummaryPanel from "./SummaryPanel";
 import DecisionsPanel from "./DecisionsPanel";
 import ActionPlan from "./ActionPlan";
-import ResultToolbar from "./ResultToolbar";
 
 export interface MeetingWorkspaceProps {
   analyzeMeeting?: AnalyzeMeeting;
@@ -49,7 +48,6 @@ export default function MeetingWorkspace({ analyzeMeeting }: MeetingWorkspacePro
         <DecisionsPanel decisions={decisions} openQuestions={openQuestions} />
       </div>
       <ActionPlan tasks={tasks} />
-      <ResultToolbar />
     </>
   );
 }
