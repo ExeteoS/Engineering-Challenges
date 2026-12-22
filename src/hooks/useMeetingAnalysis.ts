@@ -3,6 +3,7 @@
 // Текущий текст, AnalysisState, сброс результата при изменении текста,
 // защита от параллельного запуска, повторная попытка в ошибке.
 import { useCallback, useRef, useState } from "react";
+import { AnalysisRateLimitError } from "../modules/analysis/analysisClient";
 import type { AnalysisState, AnalyzeMeeting } from "../types/application";
 
 // Безопасное пользовательское сообщение об ошибке обработки.
@@ -60,11 +61,13 @@ export function useMeetingAnalysis(analyzeMeeting?: AnalyzeMeeting) {
       const result = await analyzeMeeting(requestText);
 
       setAnalysisState({ status: "success", result });
-    } catch {
+    } catch (error) {
       // Обрабатывает как синхронное исключение, так и отклонённый Promise.
       setAnalysisState({
         status: "error",
-        message: ERROR_MESSAGE,
+        message: error instanceof AnalysisRateLimitError
+          ? "Достигнут лимит запросов. Попробуйте позже."
+          : ERROR_MESSAGE,
       });
     } finally {
       // Гарантированно снять блокировку после завершения (успех или ошибка).

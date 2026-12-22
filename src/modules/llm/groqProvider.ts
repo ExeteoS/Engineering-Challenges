@@ -1,4 +1,4 @@
-import type { LLMProvider } from "./provider";
+import { ProviderRateLimitError, type LLMProvider } from "./provider";
 
 export class GroqProvider implements LLMProvider {
     constructor(
@@ -33,6 +33,10 @@ export class GroqProvider implements LLMProvider {
                 cache: "no-store"
             }
         );
+
+        if (response.status === 429) {
+            throw new ProviderRateLimitError();
+        }
 
         if (!response.ok) {
             throw new Error(`Groq HTTP error: ${response.status}`);
