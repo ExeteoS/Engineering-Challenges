@@ -58,7 +58,7 @@ body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
 }
@@ -502,8 +502,8 @@ button[disabled] {
 /* Списки результатов договорённостей и вопросов */
 .panel__list {
   margin: 0;
-  padding: 0;
-  list-style: disc inside;
+  padding: 0 0 0 var(--space-5);
+  list-style: disc outside;
   color: var(--color-text);
 }
 
