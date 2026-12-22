@@ -7,14 +7,25 @@
 | Параметр / Field | Значение / Value |
 | --- | --- |
 | Branch / Ветка | [project/meeting-brief](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) |
-| Focus / Направление | Fullstack · AI integration · structured outputs · user data lifecycle |
-| Status / Статус | F1 LOCALLY VERIFIED — опубликованный технический фундамент / published technical foundation |
-| Source / Код | Next.js bootstrap published / каркас Next.js опубликован; функционал в разработке / product functionality pending |
-| Tests / Проверки | F1: npm ci, HTTP 200, build, typecheck (no diagnostics reported), AGENTS.md integrity / локальные проверки каркаса; функциональные тесты ожидаются / feature tests pending |
-| Public demo / Демо | Pending / не опубликовано для проверки работодателем |
+| Focus / Направление | Fullstack · AI integration · structured outputs · API validation and protection |
+| Status / Статус | F6 DEPLOYED & VERIFIED — публичный MVP / public MVP; F7 video pending |
+| Source / Код | Next.js · React · TypeScript · Groq GPT-OSS 120B · Vercel Hobby |
+| Tests / Проверки | Production build and typecheck PASS; F6.2: 16/16 local protection checks; F6.5: 6/6 public HTTP checks, two live scenarios and retry recovery |
+| Public demo / Демо | [Meeting Brief](https://meeting-brief-ten.vercel.app) |
 | Video / Видео | Pending / запланировано |
 
+### Реализация / Implementation
+
+RU: Резюме, договорённости, открытые вопросы, план задач, подтверждающие цитаты. Серверный ключ, ограничение HTTP-тела, валидация результата, обработка 429 и WAF 3 POST-запроса за 60 секунд на IP. Groq Free: 10 RPM, 100 RPD, 8K TPM, 200K TPD по кабинету владельца на 22.12.2026; общая квота не гарантирована при распределённой нагрузке. Авторизация, архив, экспорт и мобильная приёмка Post-MVP. Извлечение сроков и порядка частично нестабильно. Соответствие критерию frontier-модели отдельно не подтверждено.
+
+EN: Summary, agreements, open questions, action plan and supporting excerpts. Server-side key, HTTP body cap, result validation, 429 handling and WAF at 3 POST requests per 60 seconds per IP. Groq Free: 10 RPM, 100 RPD, 8K TPM, 200K TPD per owner dashboard on 2026-12-22; distributed traffic can exhaust shared quota. Authentication, archive, export and mobile acceptance are Post-MVP. Deadline and sequence extraction varies. Frontier-model criterion not independently confirmed.
+
 ### Материалы / Materials
+
+- [User guide / Руководство](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/USER-GUIDE.md)
+- [Deployment and quotas / Деплой и квоты](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/F6-DEPLOYMENT.md)
+- [F6 documentation checkpoint](https://github.com/ExeteoS/Engineering-Challenges/commit/70a016205735d93e1ab99283ab2ae92ce6ef3ad7)
+- [Public acceptance source baseline](https://github.com/ExeteoS/Engineering-Challenges/commit/c506b3165465383c6ca157ebe3e5d11e27e8965e)
 
 - [Project README](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/README.md)
 - [Product specification](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md)

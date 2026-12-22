@@ -10,9 +10,11 @@
 
 ## Первый кейс
 
-[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) — преобразование расшифровок встреч в структурированные протоколы и задачи. Технический фундамент F1 опубликован и проверен локально: воспроизводимая установка, сборка, HTTP 200 и контроль целостности инструкций. Обработка встреч, интеграция LLM и публичная демонстрация ещё впереди.
+[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) — преобразование расшифровок встреч в структурированные протоколы и задачи. MVP развёрнут и проверен публично (F6, 22.12.2026). Next.js, React, TypeScript, серверный API и Groq GPT-OSS 120B. Реализованы резюме, договорённости, открытые вопросы, задачи с ответственными и сроками, подтверждающие цитаты, валидация и восстановление после ошибок. Проверены production build, 16 локальных проверок защиты API, публичные HTTP 200/400/429 и два live-сценария. Видеопрезентация F7 ожидается. Архив, экспорт, авторизация и мобильная приёмка отложены; точность извлечения сроков и порядка не гарантируется.
 
 [Продуктовая спецификация](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md) · [Архитектура](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/ARCHITECTURE.md) · [План проверок](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/TEST-PLAN.md) · [Отчёт F1](https://github.com/ExeteoS/Engineering-Challenges/blob/91487810b17f433d0a1d707c813ae00b4014c266/docs/F1-BOOTSTRAP.md) · [Коммит F1](https://github.com/ExeteoS/Engineering-Challenges/commit/91487810b17f433d0a1d707c813ae00b4014c266)
+
+[Рабочее приложение](https://meeting-brief-ten.vercel.app) · [Руководство](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/USER-GUIDE.md) · [Развёртывание и квоты](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/F6-DEPLOYMENT.md)
 
 ## Навигация
 

@@ -10,7 +10,7 @@ A portfolio of practical engineering projects and technical assignments, coverin
 
 | Case | Project | Status / Статус | Materials / Материалы |
 | --- | --- | --- | --- |
-| MB-001 | Meeting Brief — structured meeting brief | F1 LOCALLY VERIFIED — technical foundation / технический фундамент | [Project branch](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) · [Requirements](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md) · [F1 evidence / Отчёт](https://github.com/ExeteoS/Engineering-Challenges/blob/91487810b17f433d0a1d707c813ae00b4014c266/docs/F1-BOOTSTRAP.md) |
+| MB-001 | Meeting Brief — structured meeting brief | F6 DEPLOYED & VERIFIED · F7 video pending / видео ожидается | [Live demo](https://meeting-brief-ten.vercel.app) · [Source](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) · [Case](PORTFOLIO.md#mb-001--meeting-brief) |
 
 Each assignment has its own branch. The main branch is the portfolio navigator; project branches contain their own README, specifications, source and verification evidence as they become available. Status reflects observed evidence, not planned features.
 

@@ -10,9 +10,11 @@ Each case is a separate branch with local rules, documentation, source code, set
 
 ## First case
 
-[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) transforms meeting transcripts into structured briefs and action items. The F1 technical foundation is published and locally verified: reproducible installation, production build, HTTP 200 and agent instruction integrity. Meeting analysis, LLM integration and public deployment remain pending.
+[Meeting Brief — MB-001](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) transforms meeting transcripts into structured briefs and action items. The MVP is deployed and publicly verified (F6, 2026-12-22). Next.js, React, TypeScript, server API and Groq GPT-OSS 120B. Implemented summaries, agreements, open questions, tasks with assignees and deadlines, supporting excerpts, validation and error recovery. Production build, 16 local API protection checks, public HTTP 200/400/429 and two live scenarios verified. F7 video presentation pending. Archive, export, authentication and mobile acceptance deferred; deadline and sequence extraction accuracy is not guaranteed.
 
 [Product specification](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/PRODUCT-SPEC.md) · [Architecture](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/ARCHITECTURE.md) · [Test plan](https://github.com/ExeteoS/Engineering-Challenges/blob/project/meeting-brief/docs/TEST-PLAN.md) · [F1 evidence](https://github.com/ExeteoS/Engineering-Challenges/blob/91487810b17f433d0a1d707c813ae00b4014c266/docs/F1-BOOTSTRAP.md) · [F1 commit](https://github.com/ExeteoS/Engineering-Challenges/commit/91487810b17f433d0a1d707c813ae00b4014c266)
+
+[Live demo](https://meeting-brief-ten.vercel.app) · [User guide](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/USER-GUIDE.md) · [Deployment and quotas](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/F6-DEPLOYMENT.md)
 
 ## Navigation
 
