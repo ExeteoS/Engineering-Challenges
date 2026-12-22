@@ -1,7 +1,7 @@
 # Дорожная карта / Roadmap
 
-**MB-001 · Revision 0.2 · 2026-12-22**
-**RU** — каноническая версия / **EN** — synchronized translation.  
+**MB-001 · Revision 0.3 · 2026-12-22**
+**RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
@@ -12,8 +12,8 @@
 | --- | --- | --- | --- |
 | F0 | Спецификация и архитектура | декомпозиция | COMPLETE |
 | F1 | Проверенный bootstrap | Node.js, TypeScript | PUBLISHED |
-| F2 | UI Foundation: F2.1–F2.8 опубликованы; F2.9 принят | React, CSS, state | LOCALLY VERIFIED |
-| F3 | Локальный API, валидация, сервис анализа, интерфейс провайдера, промпт, проверка результата, ошибки и Mock | HTTP, JSON, contracts | PLANNED |
+| F2 | UI Foundation: F2.1–F2.8 опубликованы; F2.9 опубликован | React, CSS, state | PUBLISHED |
+| F3 | Локальный API, валидация, сервис анализа, MockAnalyzer, подготовленный промпт, проверка результата и ошибки | HTTP, JSON, contracts | PUBLISHED |
 | F4 | Проверка бесплатной DeepSeek, серверный ключ, OpenRouter adapter, реальный запрос, лимиты и таймауты | LLM integration | PLANNED |
 | F5 | UI/API интеграция, удаление Mock-панели и неработающих элементов, сквозная приёмка | Integration | PLANNED |
 | F6 | Проверка условий Vercel, публичный деплой, защита ключа и API-лимитов | Deployment | PLANNED |
@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | O-01 | RESOLVED: версии закреплены, создан новый каркас без переноса черновика | F1 |
 | O-02 | Окончательная проверка адаптивности | F5 |
-| O-03 | Машинная схема, длина ввода, таймауты и ошибки | F3 |
+| O-03 | RESOLVED: HTTP-схема, локальные лимиты и ошибки; сетевые таймауты, лимиты сырого тела и интерфейс провайдера остаются на F4–F6 | F3 / F4–F6 |
 | O-04 | Реальная доступность бесплатной DeepSeek модели OpenRouter и условия, публичная квота и защита от исчерпания | F4 |
 | O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | Post-MVP |
 | O-06 | Email OTP/ссылка/пароль, SMTP, проверка бесплатных ограничений Supabase, политики RLS и схема | Post-MVP |
@@ -53,6 +53,10 @@
 Не подтверждены автоматизированная проверка конкурентных
 запросов, полная мобильная приёмка, визуальная проверка
 исправленных маркеров заполненной панели и реальная LLM.
+
+### Доказательства F3
+
+Коммит реализации `d205c1b`: TypeScript и production build PASS, валидатор 15/15, production API 8/8. Локальный Mock обслуживает только известные фикстуры. Промпт не подключён, реальная модель и сеть не проверены. Подробности и ограничения — TEST-PLAN.md. F2.9 опубликован в `77061e9`.
 
 ### Post-MVP
 
@@ -85,8 +89,8 @@
 | --- | --- | --- | --- |
 | F0 | Specification and architecture | decomposition | COMPLETE |
 | F1 | Verified bootstrap | Node.js, TypeScript | PUBLISHED |
-| F2 | UI Foundation: F2.1–F2.8 published; F2.9 accepted | React, CSS, state | LOCALLY VERIFIED |
-| F3 | Local API, validation, analysis service, provider interface, prompt, result validation, errors and mock | HTTP, JSON, contracts | PLANNED |
+| F2 | UI Foundation: F2.1–F2.8 published; F2.9 published | React, CSS, state | PUBLISHED |
+| F3 | Local API, validation, analysis service, MockAnalyzer, prepared prompt, result validation and errors | HTTP, JSON, contracts | PUBLISHED |
 | F4 | Verify free DeepSeek, server key, OpenRouter adapter, live request, quotas and timeouts | LLM integration | PLANNED |
 | F5 | UI/API integration, remove mock panel and unavailable controls, end-to-end acceptance | Integration | PLANNED |
 | F6 | Verify Vercel terms, public deployment, key security and API quota protection | Deployment | PLANNED |
@@ -100,7 +104,7 @@ First complete the assignment core (F1–F7), then extensions. If budget/infrast
 | --- | --- | --- |
 | O-01 | RESOLVED: versions pinned; fresh scaffold created without importing the draft | F1 |
 | O-02 | Final responsiveness verification | F5 |
-| O-03 | Machine schema, size limits, timeout and errors | F3 |
+| O-03 | RESOLVED: HTTP schema, local limits and errors; network timeouts, raw body limits and provider interface remain F4–F6 | F3 / F4–F6 |
 | O-04 | Verify free DeepSeek route via OpenRouter, terms, public quota and abuse protection | F4 |
 | O-05 | Export libraries, long/multilingual document behavior | Post-MVP |
 | O-06 | Email OTP/link/password, SMTP, Supabase free limits, RLS policies and schema | Post-MVP |
@@ -126,6 +130,10 @@ and mock checks are confirmed.
 Automated concurrent-request verification, full mobile
 acceptance, populated list-marker visual verification
 and live LLM integration remain unverified.
+
+### F3 evidence
+
+Implementation commit `d205c1b`: TypeScript and production build PASS, validator 15/15, production API 8/8. Local mock serves known fixtures only. Prompt is not wired; live model and network are untested. See TEST-PLAN.md for details and limits. F2.9 was published in `77061e9`.
 
 ### Post-MVP
 

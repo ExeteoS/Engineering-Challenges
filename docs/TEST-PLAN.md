@@ -1,18 +1,18 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.2 · 2026-12-22**
-**RU** — каноническая версия / **EN** — synchronized translation.  
+**MB-001 · Revision 0.3 · 2026-12-22**
+**RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Revision 0.2:** обязательные проверки относятся к MVP.
+**Revision 0.3:** обязательные проверки относятся к MVP.
 T09–T13 отложены. Vitest и Playwright остаются кандидатами,
 а не установленными зависимостями. Ручная проверка Mock
 не доказывает корректность реальной модели.
 Доказательства F2 приведены в ROADMAP.md.
 
-**Все проверки ниже — запланированы.** Отдельные mock-проверки раннего закрытого черновика не относятся автоматически к финальной реализации.
+**Таблица ниже описывает план приёмки; фактические результаты F3 приведены отдельно.** Отдельные mock-проверки раннего закрытого черновика не относятся автоматически к финальной реализации.
 
 | ID | Требования | Проверка и ожидаемый результат |
 | --- | --- | --- |
@@ -33,6 +33,10 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 | T15 | MB-18 | Бесплатные лимиты, недоступная модель, защита ключа в bundle/ответах/логах, отсутствие платного fallback. BYOK и выбор провайдера: Post-MVP. |
 | T16 | MB-07 | С нуля установить зависимости, запустить по README, проверить публичную ссылку гостем; видео с камерой, показать архитектуру и ограничения. |
 
+### Доказательства F3 (2026-12-22)
+
+Реализация: `d205c1b`, ветка `project/meeting-brief`. Локальные проверки владельца: `npm run typecheck && npm run build` — PASS; `npm run start -- --hostname 127.0.0.1` — PASS. Node с `--experimental-strip-types`: 12/12 регрессионных проверок схемы/цитат и 3/3 границы размера (39999, 40000, 40001). Python urllib: production API 8/8 (две фикстуры, пустой ввод, неверный тип, отсутствующее поле, превышение лимита, неизвестный текст, неверный JSON). Это частичные доказательства T01, T04–T08, не полная приёмка требований. Скрипты выполнялись интерактивно и не сохранены в репозитории. Реальная LLM, инъекции, сетевые ошибки, сквозное отклонение повреждённого ответа и нагрузка не проверены.
+
 ### Методика и доказательства
 
 Vitest: чистые функции, контракт и mock HTTP; Playwright: пользовательские состояния и сквозные сценарии. Реальные тесты провайдера/почты/развёртывания отдельно от mock и только при доступе. Проверка retention с управляемыми часами, а не ожиданием месяца. Каждый запуск фиксирует дату, branch/commit, точную команду и фактический результат, ограничения, список changed files. Запросы live — только после согласованного подключения и лимитов. Никаких ключей/личных данных в артефактах.
@@ -46,12 +50,12 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ## English version
 
-**Revision 0.2:** required checks cover the MVP.
+**Revision 0.3:** required checks cover the MVP.
 T09–T13 are deferred. Vitest and Playwright remain candidates,
 not installed dependencies. Manual mock checks do not prove
 live model correctness. F2 evidence is listed in ROADMAP.md.
 
-**All checks below are planned.** Mock checks of the earlier private draft do not automatically apply to the final implementation.
+**The table below describes the acceptance plan; observed F3 results are recorded separately.** Mock checks of the earlier private draft do not automatically apply to the final implementation.
 
 | ID | Requirements | Test and expected behavior |
 | --- | --- | --- |
@@ -71,6 +75,10 @@ live model correctness. F2 evidence is listed in ROADMAP.md.
 | T14 | MB-08 | Basic desktop/mobile, readability, focus and error checks. Extended audit: Post-MVP. |
 | T15 | MB-18 | Free quotas, unavailable model, key security in bundle/responses/logs, no paid fallback. BYOK and provider selection: Post-MVP. |
 | T16 | MB-07 | Fresh dependency installation and README launch, public guest check; webcam-on video presenting architecture and limits. |
+
+### F3 evidence (2026-12-22)
+
+Implementation: `d205c1b`, branch `project/meeting-brief`. Owner's local checks: `npm run typecheck && npm run build` — PASS; `npm run start -- --hostname 127.0.0.1` — PASS. Node with `--experimental-strip-types`: 12/12 schema/excerpt regression checks and 3/3 size boundaries (39999, 40000, 40001). Python urllib: production API 8/8 (two fixtures, empty input, wrong type, missing field, oversized input, unknown transcript, invalid JSON). Partial evidence for T01, T04–T08, not full acceptance. Scripts were run interactively and are not retained in the repository. Live LLM, injection, network errors, end-to-end invalid provider output rejection and load remain untested.
 
 ### Method and evidence
 

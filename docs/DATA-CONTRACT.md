@@ -1,26 +1,30 @@
 # Контракт данных / Data contract
 
-**MB-001 · Revision 0.2 · 2026-12-22**
-**RU** — каноническая версия / **EN** — synchronized translation.  
+**MB-001 · Revision 0.3 · 2026-12-22**
+**RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.2):** непустая расшифровка,
+**Границы MVP (Revision 0.3):** непустая расшифровка,
 структурированный результат и серверная валидация.
 Модель выбирается серверной конфигурацией.
 Пользовательский выбор модели, BYOK, название архивной
 записи, ручные правки, provenance, экспорт, архив
 и сроки хранения относятся к Post-MVP.
 Контракт результата и правила исходных цитат сохраняются.
-Точная HTTP-схема, лимиты и формат sequence уточняются в F3.
+HTTP-контракт, лимиты и формат sequence закреплены в F3.
 Ниже сохранены перспективные контракты.
 
 ### Принятые принципы
 
 Разделять вход запроса, результат модели, проверенный/исправленный протокол и системную архивную запись. Один итоговый протокол используется интерфейсом, архивом и всеми экспортами. Никаких LLM-генерируемых userId, сроков хранения или прав доступа.
 
-Вход MVP: обязательный непустой текст; модель определяется сервером. Выбор модели пользователем и название встречи относятся к Post-MVP; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит размера согласовать на этапе реализации.
+Вход MVP: обязательный непустой текст; модель определяется сервером. Выбор модели пользователем и название встречи относятся к Post-MVP; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит текста: 20 000 единиц UTF-16.
+
+### HTTP-контракт F3
+
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. Сетевые ограничения и ограничение сырого HTTP-тела ещё не реализованы. F3 обслуживает только две mock-фикстуры.
 
 ### Пример контракта модели (JSON, иллюстрация, не исполняемый тест)
 
@@ -63,14 +67,14 @@
 | tasks | массив конкретных поручений; пустой массив, если задач нет |
 | assignees | массив явно названных ответственных, включая нескольких; пустой массив при отсутствии |
 | deadline | исходная формулировка срока задачи или null; не переводить относительные сроки в даты |
-| sequence | явный порядок выполнения или null; не назначать порядок автоматически. Числовое представление и частичный порядок уточнить при реализации |
+| sequence | явный порядок выполнения или null; не назначать порядок автоматически. Строка или null; машинный граф зависимостей не входит в MVP |
 | evidence | дословная цитата, поддерживающая утверждение; для задачи и договорённости модели обязательна |
 
 Не присваивать общий срок выпуска задачам. Не включать предложение, отменённую задачу или гипотезу как решение. Пустые массивы отличаются от неизвестного значения; UI показывает отсутствие задач явно, а отсутствующие атрибуты не выдаёт за определённые.
 
 ### Проверка и происхождение
 
-Сервер проверяет форму и типы, отсутствие лишних полей, размер и наличие цитат в исходном тексте. Совпадение строки — необходимое, но не достаточное условие: семантика (связь срока и исполнителя с нужной задачей) проверяется промптом, тестами и человеком. Ошибочный/неполный ответ не представляется валидным протоколом; конкретную стратегию отклонения/исправления определить отдельно.
+Сервер проверяет форму и типы, отсутствие лишних полей, размер и наличие цитат в исходном тексте. Совпадение строки — необходимое, но не достаточное условие: семантика (связь срока и исполнителя с нужной задачей) проверяется промптом, тестами и человеком. Ошибочный/неполный ответ не представляется валидным протоколом; некорректный результат отклоняется целиком (HTTP 500), без автоматического исправления или повтора.
 
 После генерации человек может менять протокол, добавлять и удалять задачи. Система проставляет признак редактирования на изменённом элементе, а не просит LLM подтверждать правку. Исходная цитата может быть показана как историческое основание исходного вывода, но не как доказательство новой формулировки; для добавленного вручную элемента цитата может отсутствовать. При сохранении и экспорте отражать итог пользователя и происхождение. Точный машинный формат per-item provenance и схема валидации ручных записей — следующий технический контракт.
 
@@ -93,7 +97,7 @@
 
 ### Сроки
 
-Принято: 30 дней от сохранения; уведомление за 3 дня в аккаунте и email; дополнительный срок 30 дней от текущего expiresAt; по истечении без продления удаление. Доступ до истечения, ручное удаление и повторный экспорт до истечения. 
+Принято: 30 дней от сохранения; уведомление за 3 дня в аккаунте и email; дополнительный срок 30 дней от текущего expiresAt; по истечении без продления удаление. Доступ до истечения, ручное удаление и повторный экспорт до истечения.
 
 Предлагаемый технический контракт (уточнить перед реализацией): timestamps в UTC; запрет доступа к истёкшей записи даже при задержке фонового задания; атомарное продление только действующей записи; повторяемое задание, не отправляющее систематически дубликаты уведомлений; проверка и гарантированное удаление истёкших записей с учётом резервных копий и политики хостинга. Статус планировщика и email пока не подтверждены.
 
@@ -101,20 +105,24 @@
 
 ## English version
 
-**MVP scope (Revision 0.2):** non-empty transcript,
+**MVP scope (Revision 0.3):** non-empty transcript,
 structured result and server-side validation.
 The model is selected by server configuration.
 User model selection, BYOK, archive title, manual edits,
 provenance, export, archive and retention are Post-MVP.
 The result contract and original excerpt rules are retained.
-Exact HTTP schema, limits and sequence format are refined in F3.
+HTTP contract, limits and sequence format are established in F3.
 Future contracts are retained below.
 
 ### Agreed principles
 
 Separate request input, model output, reviewed/edited brief and system archive record. The same final brief is used by UI, archive and every export. No model-generated userId, retention metadata or access rights.
 
-MVP input: a non-empty transcript is required; the model is selected by the server. User model selection and meeting title are Post-MVP; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Confirm size limits in implementation.
+MVP input: a non-empty transcript is required; the model is selected by the server. User model selection and meeting title are Post-MVP; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Transcript limit: 20,000 UTF-16 code units.
+
+### F3 HTTP contract
+
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. Network limits and raw HTTP body limits are not implemented yet. F3 serves only two mock fixtures.
 
 ### Model contract example (JSON, illustrative, not an executed test)
 
@@ -157,14 +165,14 @@ Example transcript: “We agreed to release the first version on Friday. Anya wi
 | tasks | array of concrete tasks; empty array if none |
 | assignees | array of explicitly named people, including multiple; empty when none |
 | deadline | original task-deadline wording or null; no conversion of relative dates |
-| sequence | explicit execution order or null; no invented order. Numeric representation and partial ordering to be refined |
+| sequence | explicit execution order or null; no invented order. String or null; a machine-readable dependency graph is outside MVP |
 | evidence | verbatim excerpt supporting a claim; required for model-produced tasks and agreements |
 
 Do not assign a global release date to tasks. Do not treat proposals, canceled tasks or hypotheses as decisions. Empty arrays differ from unknown values. UI explicitly states when no tasks exist and does not present missing attributes as known.
 
 ### Validation and provenance
 
-Server validates shape, types, extra fields, size and literal excerpt presence. String matching is necessary but insufficient: semantics (attachment of deadline and assignee to the correct task) are addressed by prompt, tests and human review. Invalid or incomplete output is not presented as valid; specific rejection/repair policy remains to be refined.
+Server validates shape, types, extra fields, size and literal excerpt presence. String matching is necessary but insufficient: semantics (attachment of deadline and assignee to the correct task) are addressed by prompt, tests and human review. Invalid or incomplete output is not presented as valid; invalid results are rejected in full (HTTP 500), without automatic repair or retry.
 
 Users can edit the brief and add/remove tasks. Mark edited items without calling the LLM again. Original excerpt can remain as historical evidence of the original claim, not proof of changed wording; manually added items can have no excerpt. Save and export the final user-owned result with provenance. The exact per-item provenance schema and validation of manual entries are the next technical contract.
 

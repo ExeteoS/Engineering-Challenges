@@ -1,14 +1,14 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.2 · 2026-12-22**
-**RU** — каноническая версия / **EN** — synchronized translation.  
+**MB-001 · Revision 0.3 · 2026-12-22**
+**RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Текущая архитектурная граница (Revision 0.2):**
+**Текущая архитектурная граница (Revision 0.3):**
 Next.js, React, TypeScript, локальный серверный API,
-сервис анализа и интерфейс провайдера. F3 работает без
+сервис анализа и локальный MockAnalyzer. F3 работает без
 внешнего API; F4 подключает OpenRouter.
 PostgreSQL, Supabase Auth, архив, retention, экспорт
 и BYOK — перспективная архитектура, не текущие зависимости.
@@ -21,7 +21,11 @@ MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter на F4. Post-MVP:
 
 Модульный монолит: одно веб-приложение с серверными API и независимыми по ответственности модулями. Черновик Sites/Vinext — референс, не финальный стек и не публикуемый код.
 
-### Потоки
+### Реализованный поток F3
+
+HTTP POST → `src/app/api/analyze/route.ts` (JSON и ввод) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON-ответ. Типы: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` подготовлен, но не вызывается. UI пока использует собственный Mock; подключение HTTP-клиента — F5. Общий серверный интерфейс провайдера и OpenRouter — F4. Нет внешних запросов, ключей или новых зависимостей.
+
+### Целевые потоки (F4–F5 и Post-MVP)
 
 ```mermaid
 flowchart TD
@@ -71,7 +75,7 @@ tests/               # unit / integration / e2e
 docs/                # спецификации и evidence
 ```
 
-Предлагаемые HTTP-контракты (пути не закреплены окончательно): POST /api/analyze; POST /api/archive; GET /api/archive; GET/DELETE /api/archive/:id; POST /api/archive/:id/extend; экспорт из текущего/архивного результата. Отдельная задача подтвердит пути, схемы и коды ошибок.
+POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспективные HTTP-контракты: POST /api/archive; GET /api/archive; GET/DELETE /api/archive/:id; POST /api/archive/:id/extend; экспорт из текущего/архивного результата. Отдельная задача подтвердит пути, схемы и коды ошибок.
 
 ### Безопасность и эксплуатация — требования до публичного запуска
 
@@ -80,7 +84,7 @@ docs/                # спецификации и evidence
 - Уведомить пользователя об отправке текста внешней модели и соответствующей политике провайдера; гостевые данные не сохраняются приложением в архиве. Проверить логи, резервные копии и ограничения провайдера отдельно.
 - Ограничить длину запроса, частоту и объём вывода; не включать автоматический переход на платную/другую модель. Если бесплатная недоступна, сообщить об ошибке и сохранить ввод.
 - В схеме и промпте расшифровка — данные, не инструкции. Проверка цитаты не гарантирует семантической истинности; пользователь проверяет выводы.
-- Сроки и квоты хостинга, почты, базы, запуска заданий и публичной регистрации — ещё не проверены. Выбор бесплатного набора требует отдельной проверки. 
+- Сроки и квоты хостинга, почты, базы, запуска заданий и публичной регистрации — ещё не проверены. Выбор бесплатного набора требует отдельной проверки.
 
 ### Ссылки для проверки реализации
 
@@ -90,9 +94,9 @@ docs/                # спецификации и evidence
 
 ## English version
 
-**Current architecture boundary (Revision 0.2):**
+**Current architecture boundary (Revision 0.3):**
 Next.js, React, TypeScript, local server API,
-analysis service and provider interface. F3 works without
+analysis service and local MockAnalyzer. F3 works without
 an external API; F4 integrates OpenRouter.
 PostgreSQL, Supabase Auth, archive, retention, export
 and BYOK are future architecture, not current dependencies.
@@ -105,7 +109,11 @@ MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter at F4. Post-MVP: P
 
 A modular monolith: one web application with server APIs and separation by responsibility. The private Sites/Vinext draft is a reference, not the final stack or published source.
 
-### Flows
+### Implemented F3 flow
+
+HTTP POST → `src/app/api/analyze/route.ts` (JSON and input) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON response. Types: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` is prepared but not invoked. UI still uses its own mock; HTTP client integration is F5. Shared server provider interface and OpenRouter are F4. No external calls, keys or new dependencies.
+
+### Target flows (F4–F5 and Post-MVP)
 
 ```mermaid
 flowchart TD
@@ -155,7 +163,7 @@ tests/               # unit / integration / e2e
 docs/                # specifications and evidence
 ```
 
-Proposed HTTP contracts (paths not final): POST /api/analyze; POST /api/archive; GET /api/archive; GET/DELETE /api/archive/:id; POST /api/archive/:id/extend; export current/archived result. Confirm paths, schemas and errors in a dedicated task.
+POST /api/analyze is implemented in F3 (see DATA-CONTRACT). Future HTTP contracts: POST /api/archive; GET /api/archive; GET/DELETE /api/archive/:id; POST /api/archive/:id/extend; export current/archived result. Confirm paths, schemas and errors in a dedicated task.
 
 ### Security and operations — public launch requirements
 
