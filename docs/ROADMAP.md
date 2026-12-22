@@ -1,6 +1,6 @@
 # Дорожная карта / Roadmap
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
@@ -10,31 +10,64 @@
 
 | Этап | Результат / критерий завершения | Обучение | Статус |
 | --- | --- | --- | --- |
-| F0 | Согласованные требования, архитектура, дизайн-направление, документация | декомпозиция, критерии | SPECIFICATION |
-| F1 | Воспроизводимый bootstrap Next.js/TS, инструкция запуска, env template, Git baseline | Node.js, npm, TS, структура файлов | LOCALLY VERIFIED |
-| F2 | Три колонки + план; пустой ввод, загрузка, ошибка, повтор на тестовых данных | React, события, CSS, state | PLANNED |
-| F3 | Серверный маршрут, единый JSON, адаптеры и валидация; тесты без ключа | HTTP, async, JSON, контракт | PLANNED |
-| F4 | Реальный вызов подтверждённой фронтирной DeepSeek через OpenRouter, бесплатный гостевой режим, BYOK | LLM adapter, промпты, границы | PLANNED |
-| F5 | Корректировки, добавление/удаление задач, provenance, PDF/DOCX/MD | типы, редактирование, сериализация | PLANNED |
-| F6 | Email auth, PostgreSQL, ручной архив, RLS, повторный экспорт | sessions, SQL, ownership | PLANNED |
-| F7 | 30-дневная политика, предупреждение и удаление; проверка времени и гонок | scheduled jobs, timestamps | PLANNED |
-| F8 | Интеграционные и E2E-проверки; независимая приёмка, доступное работодателю развёртывание | тестирование, деплой | PLANNED |
-| F9 | README с фактическим запуском, доказательства, скриншоты, видео с камерой, ссылка на продукт | объяснение решений клиенту | PLANNED |
+| F0 | Спецификация и архитектура | декомпозиция | COMPLETE |
+| F1 | Проверенный bootstrap | Node.js, TypeScript | PUBLISHED |
+| F2 | UI Foundation: F2.1–F2.8 опубликованы; F2.9 принят | React, CSS, state | LOCALLY VERIFIED |
+| F3 | Локальный API, валидация, сервис анализа, интерфейс провайдера, промпт, проверка результата, ошибки и Mock | HTTP, JSON, contracts | PLANNED |
+| F4 | Проверка бесплатной DeepSeek, серверный ключ, OpenRouter adapter, реальный запрос, лимиты и таймауты | LLM integration | PLANNED |
+| F5 | UI/API интеграция, удаление Mock-панели и неработающих элементов, сквозная приёмка | Integration | PLANNED |
+| F6 | Проверка условий Vercel, публичный деплой, защита ключа и API-лимитов | Deployment | PLANNED |
+| F7 | Финальный README, доказательства, публичная ссылка и видео с камерой | Delivery | PLANNED |
 
-Сначала обязательный цикл тестового задания (F1–F4), затем дополнения. Если бюджет/инфраструктура не позволяет, не объявлять неподтверждённое завершённым; согласовать границы. Не публиковать частные рабочие данные. Время реализации и используемые AI-инструменты записываются по факту.
+Сначала обязательный цикл тестового задания (F1–F7), затем дополнения. Если бюджет/инфраструктура не позволяет, не объявлять неподтверждённое завершённым; согласовать границы. Не публиковать частные рабочие данные. Время реализации и используемые AI-инструменты записываются по факту.
 
 ### Открытые решения для ближайшей работы
 
 | ID | Вопрос | Этап |
 | --- | --- | --- |
 | O-01 | RESOLVED: версии закреплены, создан новый каркас без переноса черновика | F1 |
-| O-02 | Подтвердить компоненты UI, конечную палитру, адаптивность | F2 |
-| O-03 | Машинная схема, происхождение правок, длина ввода, таймауты и ошибки | F3 |
-| O-04 | Реальная доступность бесплатной DeepSeek модели OpenRouter и условия, публичная квота и защита от исчерпания; BYOK-провайдеры/выбор модели | F4 |
-| O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | F5 |
-| O-06 | Email OTP/ссылка/пароль, SMTP, проверка Supabase/Vercel бесплатных ограничений, политики RLS и схема | F6 |
-| O-07 | Планировщик, идемпотентность уведомлений, удаление/резервные копии, поведение гонок | F7 |
-| O-08 | Открытая лицензия, публичная ссылка и доказательства, видео/камера | F8–F9 |
+| O-02 | Окончательная проверка адаптивности | F5 |
+| O-03 | Машинная схема, длина ввода, таймауты и ошибки | F3 |
+| O-04 | Реальная доступность бесплатной DeepSeek модели OpenRouter и условия, публичная квота и защита от исчерпания | F4 |
+| O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | Post-MVP |
+| O-06 | Email OTP/ссылка/пароль, SMTP, проверка бесплатных ограничений Supabase, политики RLS и схема | Post-MVP |
+| O-07 | Планировщик, идемпотентность уведомлений, удаление/резервные копии, поведение гонок | Post-MVP |
+| O-08 | Открытая лицензия, публичная ссылка и доказательства, видео/камера | F6–F7 |
+
+### Доказательства F2
+
+| Stage | Commit | Deliverable |
+| --- | --- | --- |
+| F2.1 | `84cb7ea` | Visual Foundation |
+| F2.2 | `cbe78bb` | Application Layout |
+| F2.3 | `dc5c164` | Transcript Validation |
+| F2.4 | `ec89f7f` | Summary and Decisions |
+| F2.5 | `b44d13f` | Action Plan |
+| F2.6 | `de1ffad` | Application State |
+| F2.7 | `ed6b8c6` | Deterministic Mock Integration |
+| F2.8 | `79df314` | Typography and List Markers |
+
+Подтверждены сборка, TypeScript, проверка исходников,
+ручные desktop- и Mock-проверки.
+
+Не подтверждены автоматизированная проверка конкурентных
+запросов, полная мобильная приёмка, визуальная проверка
+исправленных маркеров заполненной панели и реальная LLM.
+
+### Post-MVP
+
+Предыдущая дорожная карта F5–F9 пересмотрена.
+Старые статусы не доказывают выполнение новых этапов.
+
+- MB-11–MB-15: редактирование, экспорт, авторизация,
+  архив, хранение и уведомления.
+- MB-16: происхождение пользовательских правок.
+- MB-17: PDF, DOCX, Markdown.
+- MB-18: BYOK, выбор моделей, дополнительные провайдеры.
+- Мультиязычный UI и независимый язык анализа.
+- Расширенные тесты, доступность и мониторинг.
+
+Деплой и видеопрезентация остаются обязательными.
 
 ### Порядок совместной работы
 
@@ -50,31 +83,64 @@
 
 | Stage | Deliverable / exit criterion | Learning | Status |
 | --- | --- | --- | --- |
-| F0 | Agreed requirements, architecture, design direction and documentation | decomposition, acceptance | SPECIFICATION |
-| F1 | Reproducible Next.js/TS bootstrap, setup, env template, Git baseline | Node.js, npm, TS, file structure | LOCALLY VERIFIED |
-| F2 | Three columns + action plan; empty, loading, error, retry with test data | React, events, CSS, state | PLANNED |
-| F3 | Server route, shared JSON, adapters and validation; tests without key | HTTP, async, JSON, contracts | PLANNED |
-| F4 | Real call to confirmed frontier DeepSeek via OpenRouter, free guest mode, BYOK | LLM adapters, prompting, boundaries | PLANNED |
-| F5 | Edits, add/delete tasks, provenance, PDF/DOCX/MD | types, editing, serialization | PLANNED |
-| F6 | Email auth, PostgreSQL, manual archive, RLS, re-export | sessions, SQL, ownership | PLANNED |
-| F7 | 30-day policy, notification and deletion; time and race tests | scheduled jobs, timestamps | PLANNED |
-| F8 | Integration and E2E verification, independent acceptance, employer-accessible deployment | testing, deployment | PLANNED |
-| F9 | Actual setup README, evidence, screenshots, webcam-on video, product link | explain decisions to clients | PLANNED |
+| F0 | Specification and architecture | decomposition | COMPLETE |
+| F1 | Verified bootstrap | Node.js, TypeScript | PUBLISHED |
+| F2 | UI Foundation: F2.1–F2.8 published; F2.9 accepted | React, CSS, state | LOCALLY VERIFIED |
+| F3 | Local API, validation, analysis service, provider interface, prompt, result validation, errors and mock | HTTP, JSON, contracts | PLANNED |
+| F4 | Verify free DeepSeek, server key, OpenRouter adapter, live request, quotas and timeouts | LLM integration | PLANNED |
+| F5 | UI/API integration, remove mock panel and unavailable controls, end-to-end acceptance | Integration | PLANNED |
+| F6 | Verify Vercel terms, public deployment, key security and API quota protection | Deployment | PLANNED |
+| F7 | Final README, evidence, public link and camera-on video | Delivery | PLANNED |
 
-First complete the assignment core (F1–F4), then extensions. If budget/infrastructure prevents delivery, do not claim unverified capability; agree on boundaries. Do not publish private working data. Record development time and AI tools as actually used.
+First complete the assignment core (F1–F7), then extensions. If budget/infrastructure prevents delivery, do not claim unverified capability; agree on boundaries. Do not publish private working data. Record development time and AI tools as actually used.
 
 ### Open implementation decisions
 
 | ID | Question | Stage |
 | --- | --- | --- |
 | O-01 | RESOLVED: versions pinned; fresh scaffold created without importing the draft | F1 |
-| O-02 | Confirm UI components, final palette and responsiveness | F2 |
-| O-03 | Machine schema, edit provenance, size limits, timeout and errors | F3 |
-| O-04 | Verify free DeepSeek route via OpenRouter, terms, public quota and abuse protection; BYOK providers/model selection | F4 |
-| O-05 | Export libraries, long/multilingual document behavior | F5 |
-| O-06 | Email OTP/link/password, SMTP, Supabase/Vercel free limits, RLS policies and schema | F6 |
-| O-07 | Scheduler, notification idempotency, deletion/backups and race behavior | F7 |
-| O-08 | Open-source license, public link and evidence, video/camera | F8–F9 |
+| O-02 | Final responsiveness verification | F5 |
+| O-03 | Machine schema, size limits, timeout and errors | F3 |
+| O-04 | Verify free DeepSeek route via OpenRouter, terms, public quota and abuse protection | F4 |
+| O-05 | Export libraries, long/multilingual document behavior | Post-MVP |
+| O-06 | Email OTP/link/password, SMTP, Supabase free limits, RLS policies and schema | Post-MVP |
+| O-07 | Scheduler, notification idempotency, deletion/backups and race behavior | Post-MVP |
+| O-08 | Open-source license, public link and evidence, video/camera | F6–F7 |
+
+### F2 evidence
+
+| Stage | Commit | Deliverable |
+| --- | --- | --- |
+| F2.1 | `84cb7ea` | Visual Foundation |
+| F2.2 | `cbe78bb` | Application Layout |
+| F2.3 | `dc5c164` | Transcript Validation |
+| F2.4 | `ec89f7f` | Summary and Decisions |
+| F2.5 | `b44d13f` | Action Plan |
+| F2.6 | `de1ffad` | Application State |
+| F2.7 | `ed6b8c6` | Deterministic Mock Integration |
+| F2.8 | `79df314` | Typography and List Markers |
+
+Build, TypeScript, source review, manual desktop
+and mock checks are confirmed.
+
+Automated concurrent-request verification, full mobile
+acceptance, populated list-marker visual verification
+and live LLM integration remain unverified.
+
+### Post-MVP
+
+The previous F5–F9 roadmap has been revised.
+Old statuses do not prove completion of new stages.
+
+- MB-11–MB-15: editing, export, authentication,
+  archive, retention and notifications.
+- MB-16: provenance of user edits.
+- MB-17: PDF, DOCX, Markdown.
+- MB-18: BYOK, model selection, additional providers.
+- Multilingual UI and independent analysis language.
+- Extended testing, accessibility and monitoring.
+
+Deployment and video presentation remain mandatory.
 
 ### Collaborative workflow
 

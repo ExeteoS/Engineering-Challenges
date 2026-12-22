@@ -1,25 +1,53 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F1 locally verified · Product implementation pending.
+**Status / Статус:** F2.1–F2.8 published · Mock UI verified · Backend pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
 
 ## Русская версия
 
-Meeting Brief преобразует текстовую расшифровку встречи в структурированный протокол: резюме, договорённости, нерешённые вопросы и план действий. Пользователь проверяет и редактирует выводы, экспортирует их в PDF, DOCX или Markdown. Гости не получают постоянного архива; зарегистрированные пользователи могут явно сохранять результаты на 30 дней.
+Meeting Brief преобразует расшифровку встречи в резюме,
+договорённости, открытые вопросы и план действий.
 
-**Инженерный кейс:** самостоятельное тестовое задание для Junior Fullstack. Обязательное ядро — серверное обращение к реальной модели OpenAI, Anthropic или DeepSeek, корректная валидация, состояние загрузки, обработка ошибок и честное выделение задач. Дополнения — авторский интерфейс, human-in-the-loop, provenance, архив и экспорт.
+**Статус:** интерфейс реализован и проверен локально на
+детерминированных тестовых данных. Реальная LLM, серверный API
+и публичное развёртывание ещё не реализованы.
 
-**Статус:** функциональные решения и базовый стек согласованы. Технический каркас Next.js создан и проверен локально. Функциональная реализация, интеграционные тесты, OpenRouter и публичное развёртывание предстоят. Ранее подготовленный закрытый черновик — только отправная точка, не подтверждение готовности продукта. Бесплатный публичный режим планируется, его доступность и лимиты предстоит проверить.
+**Инженерный кейс:** тестовое задание для Junior Fullstack.
+Требуется реальная фронтирная модель OpenAI, Anthropic или DeepSeek.
+
+**MVP:** анализ без регистрации, серверная интеграция подходящей
+бесплатной DeepSeek через OpenRouter при подтверждении доступности,
+валидация, обработка ошибок, публичный деплой и видео с камерой.
+
+**Post-MVP:** редактирование, экспорт, авторизация, архив,
+политика хранения, BYOK и локализация интерфейса.
+
+Проект демонстрирует расширяемую архитектуру, разделение
+ответственности и проверяемую AI-assisted разработку.
 
 ## English version
 
-Meeting Brief transforms a meeting transcript into a structured brief: summary, agreements, unresolved questions and action items. Users review and edit findings, then export PDF, DOCX or Markdown. Guests have no persistent archive; authenticated users can explicitly save results for 30 days.
+Meeting Brief transforms a meeting transcript into a summary,
+agreements, open questions and an action plan.
 
-**Engineering case:** an independent Junior Fullstack technical assignment. The required core is a server-side call to a real OpenAI, Anthropic or DeepSeek model, input validation, loading and error recovery, and faithful action-item extraction. Extensions include an original UI, human-in-the-loop review, provenance, archive and export.
+**Status:** the UI is implemented and locally verified with
+deterministic test data. Live LLM integration, server API
+and public deployment remain pending.
 
-**Status:** functional decisions and the base stack are agreed. The Next.js foundation is locally verified. Product implementation, integration tests, OpenRouter and public deployment are pending. A previously prepared private draft is a reference, not proof of product readiness. Free public access is planned; availability and limits require verification.
+**Engineering case:** a Junior Fullstack technical assignment.
+A real frontier OpenAI, Anthropic or DeepSeek model is required.
+
+**MVP:** analysis without registration, server-side integration
+of an appropriate free DeepSeek via OpenRouter, subject to availability,
+validation, error recovery, public deployment and camera-on video.
+
+**Post-MVP:** editing, export, authentication, archive,
+retention, BYOK and interface localization.
+
+The project demonstrates extensible architecture, separation
+of responsibilities and verifiable AI-assisted development.
 
 ## Документация / Documentation
 
@@ -52,8 +80,8 @@ npm run start
 Type checking: `npm run typecheck`.
 
 
-Для запуска необходим Node.js 22.x. На этапе F1 API-ключи не требуются. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
+Для запуска необходим Node.js 22.x. Для текущего Mock-режима API-ключи не требуются. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
 
-Node.js 22.x is required. No API keys are needed at F1. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
+Node.js 22.x is required. No API keys are needed for the current mock mode. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
 
 **Автор / Author:** Yaroslav (ExeteoS) Bogdanovich. AI-assisted engineering; implementation and validation claims will be supported by evidence.

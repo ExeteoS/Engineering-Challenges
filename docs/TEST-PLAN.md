@@ -1,10 +1,16 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
+
+**Revision 0.2:** обязательные проверки относятся к MVP.
+T09–T13 отложены. Vitest и Playwright остаются кандидатами,
+а не установленными зависимостями. Ручная проверка Mock
+не доказывает корректность реальной модели.
+Доказательства F2 приведены в ROADMAP.md.
 
 **Все проверки ниже — запланированы.** Отдельные mock-проверки раннего закрытого черновика не относятся автоматически к финальной реализации.
 
@@ -18,13 +24,13 @@
 | T06 | MB-05, 10 | Несколько исполнителей для одной задачи, относительный срок, явный и неизвестный порядок; не переносить срок между задачами. |
 | T07 | MB-06 | Сбой сети, неверный ключ, quota, timeout, невалидный JSON: безопасное сообщение; текст остаётся, повтор доступен. |
 | T08 | MB-16 | Несуществующая цитата/несовпадающий формат отвергается; проверка цитаты не обещает истинность смысла; расшифровка с внедрёнными инструкциями рассматривается как данные. |
-| T09 | MB-15, 16 | Редактировать резюме/договорённость/задачу, добавить и удалить задачу; изменения помечены, цитата не подтверждает правку, нового LLM-вызова нет. |
-| T10 | MB-11, 12, 13 | Гость экспортирует; API архива без сессии не создаёт запись. Авторизованный не сохраняет автоматически; ручное сохранение создаёт одну запись. |
-| T11 | MB-12–14 | Два тестовых аккаунта: попытка чтения/экспорта/продления/удаления чужой записи отвергается сервером и RLS. |
-| T12 | MB-14 | Day 0/27/30 с управляемыми часами: уведомление за 3 дня, продление +30 от expiry, удаление без продления, ручное удаление. Повтор/гонка job и продления не удаляют продлённую запись. |
-| T13 | MB-17 | Один результат в PDF, DOCX, Markdown: читаемость кириллицы и длинных строк, одинаковые разделы, даты и provenance; нет LLM-вызова. Повторный экспорт архива после обновления страницы. |
-| T14 | MB-08 | Desktop/mobile, клавиатура и фокус, читаемый контраст, доступные ошибки, проверка длиннейшего содержания. |
-| T15 | MB-18 | Гостевой лимит, недоступная/free модель, BYOK, переключение провайдера; нет автоматического платного вызова и утечки ключа в bundle/ответ/логи. |
+| T09 | MB-15, 16 | **Post-MVP:** Редактировать резюме/договорённость/задачу, добавить и удалить задачу; изменения помечены, цитата не подтверждает правку, нового LLM-вызова нет. |
+| T10 | MB-11, 12, 13 | **Post-MVP:** Гость экспортирует; API архива без сессии не создаёт запись. Авторизованный не сохраняет автоматически; ручное сохранение создаёт одну запись. |
+| T11 | MB-12–14 | **Post-MVP:** Два тестовых аккаунта: попытка чтения/экспорта/продления/удаления чужой записи отвергается сервером и RLS. |
+| T12 | MB-14 | **Post-MVP:** Day 0/27/30 с управляемыми часами: уведомление за 3 дня, продление +30 от expiry, удаление без продления, ручное удаление. Повтор/гонка job и продления не удаляют продлённую запись. |
+| T13 | MB-17 | **Post-MVP:** Один результат в PDF, DOCX, Markdown: читаемость кириллицы и длинных строк, одинаковые разделы, даты и provenance; нет LLM-вызова. Повторный экспорт архива после обновления страницы. |
+| T14 | MB-08 | Базовая проверка desktop/mobile, читаемости, фокуса и ошибок. Расширенный аудит: Post-MVP. |
+| T15 | MB-18 | Бесплатные лимиты, недоступная модель, защита ключа в bundle/ответах/логах, отсутствие платного fallback. BYOK и выбор провайдера: Post-MVP. |
 | T16 | MB-07 | С нуля установить зависимости, запустить по README, проверить публичную ссылку гостем; видео с камерой, показать архитектуру и ограничения. |
 
 ### Методика и доказательства
@@ -37,7 +43,13 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ---
 
+
 ## English version
+
+**Revision 0.2:** required checks cover the MVP.
+T09–T13 are deferred. Vitest and Playwright remain candidates,
+not installed dependencies. Manual mock checks do not prove
+live model correctness. F2 evidence is listed in ROADMAP.md.
 
 **All checks below are planned.** Mock checks of the earlier private draft do not automatically apply to the final implementation.
 
@@ -51,13 +63,13 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 | T06 | MB-05, 10 | Multiple assignees, relative deadline, explicit and unknown order; do not transfer deadline between tasks. |
 | T07 | MB-06 | Network outage, invalid key, quota, timeout, invalid JSON: safe error; retain text and allow retry. |
 | T08 | MB-16 | Fabricated excerpt/invalid schema rejected; literal quote does not prove meaning; injected instructions in transcript treated as data. |
-| T09 | MB-15, 16 | Edit summary/agreement/task, add/delete task; mark edits, quote not proof of edited text, no new LLM call. |
-| T10 | MB-11, 12, 13 | Guest exports; unauthenticated archive API does not create record. Authenticated analysis does not auto-save; explicit save creates one record. |
-| T11 | MB-12–14 | Two test accounts: attempts to read/export/extend/delete another's record rejected by server and RLS. |
-| T12 | MB-14 | Day 0/27/30 with controlled clock: notify 3 days before, extend +30 from expiry, delete without renewal, manual delete. Retried job/extension race does not delete renewed entry. |
-| T13 | MB-17 | Single result in PDF/DOCX/Markdown: readable Cyrillic and long lines, same sections, dates and provenance; no model call. Re-export archive after page reload. |
-| T14 | MB-08 | Desktop/mobile, keyboard and focus, readable contrast, accessible errors, longest content. |
-| T15 | MB-18 | Guest quota, unavailable free model, BYOK, provider switching; no automatic paid call or key leakage in bundle/response/logs. |
+| T09 | MB-15, 16 | **Post-MVP:** Edit summary/agreement/task, add/delete task; mark edits, quote not proof of edited text, no new LLM call. |
+| T10 | MB-11, 12, 13 | **Post-MVP:** Guest exports; unauthenticated archive API does not create record. Authenticated analysis does not auto-save; explicit save creates one record. |
+| T11 | MB-12–14 | **Post-MVP:** Two test accounts: attempts to read/export/extend/delete another's record rejected by server and RLS. |
+| T12 | MB-14 | **Post-MVP:** Day 0/27/30 with controlled clock: notify 3 days before, extend +30 from expiry, delete without renewal, manual delete. Retried job/extension race does not delete renewed entry. |
+| T13 | MB-17 | **Post-MVP:** Single result in PDF/DOCX/Markdown: readable Cyrillic and long lines, same sections, dates and provenance; no model call. Re-export archive after page reload. |
+| T14 | MB-08 | Basic desktop/mobile, readability, focus and error checks. Extended audit: Post-MVP. |
+| T15 | MB-18 | Free quotas, unavailable model, key security in bundle/responses/logs, no paid fallback. BYOK and provider selection: Post-MVP. |
 | T16 | MB-07 | Fresh dependency installation and README launch, public guest check; webcam-on video presenting architecture and limits. |
 
 ### Method and evidence

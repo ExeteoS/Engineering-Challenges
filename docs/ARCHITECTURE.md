@@ -1,14 +1,23 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-### Принятый технологический стек
+**Текущая архитектурная граница (Revision 0.2):**
+Next.js, React, TypeScript, локальный серверный API,
+сервис анализа и интерфейс провайдера. F3 работает без
+внешнего API; F4 подключает OpenRouter.
+PostgreSQL, Supabase Auth, архив, retention, экспорт
+и BYOK — перспективная архитектура, не текущие зависимости.
+Vercel остаётся кандидатом для деплоя.
+Ниже сохранены исходные архитектурные решения для расширения.
 
-Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Версии зависимостей F1 закреплены в `package.json` и `package-lock.json`. Ollama не часть обязательной поставки.
+### Технологический стек MVP и Post-MVP
+
+MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter на F4. Post-MVP: PostgreSQL, Supabase Auth и BYOK. Vitest и Playwright — кандидаты для тестирования. Vercel — выбранное направление публичного хостинга; бесплатно и без дополнительной инфраструктуры только если проверка тарифов и фактического развёртывания подтвердит это. Версии зависимостей F1 закреплены в `package.json` и `package-lock.json`. Ollama не часть обязательной поставки.
 
 Модульный монолит: одно веб-приложение с серверными API и независимыми по ответственности модулями. Черновик Sites/Vinext — референс, не финальный стек и не публикуемый код.
 
@@ -81,9 +90,18 @@ docs/                # спецификации и evidence
 
 ## English version
 
-### Agreed stack
+**Current architecture boundary (Revision 0.2):**
+Next.js, React, TypeScript, local server API,
+analysis service and provider interface. F3 works without
+an external API; F4 integrates OpenRouter.
+PostgreSQL, Supabase Auth, archive, retention, export
+and BYOK are future architecture, not current dependencies.
+Vercel remains a deployment candidate.
+Original architecture decisions are retained below.
 
-Next.js (React, TypeScript, Node.js), PostgreSQL, Supabase Auth, OpenRouter + BYOK, Vitest + Playwright, GitHub. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. F1 dependency versions are pinned in `package.json` and `package-lock.json`. Ollama is not part of mandatory delivery.
+### MVP and Post-MVP technology stack
+
+MVP: Next.js (React, TypeScript, Node.js), GitHub; OpenRouter at F4. Post-MVP: PostgreSQL, Supabase Auth and BYOK. Vitest and Playwright are testing candidates. Vercel is the chosen public-hosting direction; free hosting without extra infrastructure depends on verifying quotas and actual deployment. F1 dependency versions are pinned in `package.json` and `package-lock.json`. Ollama is not part of mandatory delivery.
 
 A modular monolith: one web application with server APIs and separation by responsibility. The private Sites/Vinext draft is a reference, not the final stack or published source.
 

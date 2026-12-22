@@ -1,16 +1,26 @@
 # Контракт данных / Data contract
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
+**Границы MVP (Revision 0.2):** непустая расшифровка,
+структурированный результат и серверная валидация.
+Модель выбирается серверной конфигурацией.
+Пользовательский выбор модели, BYOK, название архивной
+записи, ручные правки, provenance, экспорт, архив
+и сроки хранения относятся к Post-MVP.
+Контракт результата и правила исходных цитат сохраняются.
+Точная HTTP-схема, лимиты и формат sequence уточняются в F3.
+Ниже сохранены перспективные контракты.
+
 ### Принятые принципы
 
 Разделять вход запроса, результат модели, проверенный/исправленный протокол и системную архивную запись. Один итоговый протокол используется интерфейсом, архивом и всеми экспортами. Никаких LLM-генерируемых userId, сроков хранения или прав доступа.
 
-Вход: обязательные непустой текст и выбранная модель; необязательное название встречи; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит размера согласовать на этапе реализации.
+Вход MVP: обязательный непустой текст; модель определяется сервером. Выбор модели пользователем и название встречи относятся к Post-MVP; язык результата по умолчанию соответствует языку встречи. Технические идентификаторы провайдера и модели проверяются сервером. Ключ BYOK — параметр сеанса/запроса, не часть протокола и не архивное поле. Лимит размера согласовать на этапе реализации.
 
 ### Пример контракта модели (JSON, иллюстрация, не исполняемый тест)
 
@@ -91,11 +101,20 @@
 
 ## English version
 
+**MVP scope (Revision 0.2):** non-empty transcript,
+structured result and server-side validation.
+The model is selected by server configuration.
+User model selection, BYOK, archive title, manual edits,
+provenance, export, archive and retention are Post-MVP.
+The result contract and original excerpt rules are retained.
+Exact HTTP schema, limits and sequence format are refined in F3.
+Future contracts are retained below.
+
 ### Agreed principles
 
 Separate request input, model output, reviewed/edited brief and system archive record. The same final brief is used by UI, archive and every export. No model-generated userId, retention metadata or access rights.
 
-Input: non-empty transcript and selected model are required; meeting title optional; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Confirm size limits in implementation.
+MVP input: a non-empty transcript is required; the model is selected by the server. User model selection and meeting title are Post-MVP; output language defaults to the meeting language. Provider and model identifiers are server-validated. BYOK credentials belong to the session/request, not the brief or archive. Confirm size limits in implementation.
 
 ### Model contract example (JSON, illustrative, not an executed test)
 

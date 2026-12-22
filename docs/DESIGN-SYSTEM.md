@@ -1,10 +1,18 @@
 # Визуальная система / Design system
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
+
+**Границы MVP (Revision 0.2):** сохранить текущую
+компоновку, состояния ввода, обработки, результата и ошибки.
+Настройки модели, вход, ЛК, редактирование, сохранение
+и экспорт отложены. Неактивные элементы и Mock-панель
+исключить из публичного интерфейса на F5.
+Ниже сохранена перспективная визуальная спецификация.
+Полная мобильная приёмка и аудит доступности не подтверждены.
 
 ### Согласованное направление
 
@@ -48,6 +56,14 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 ---
 
 ## English version
+
+**MVP scope (Revision 0.2):** retain the current layout,
+input, processing, result and error states.
+Model settings, sign-in, account, editing, saving
+and export are deferred. Remove unavailable controls
+and the mock panel from the public UI at F5.
+The future visual specification is retained below.
+Full mobile acceptance and accessibility audit are unverified.
 
 ### Agreed direction
 

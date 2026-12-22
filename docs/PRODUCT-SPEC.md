@@ -1,14 +1,23 @@
 # Продуктовая спецификация / Product specification
 
-**MB-001 · Revision 0.1 · 2026-12-21**  
+**MB-001 · Revision 0.2 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
+**Границы текущего MVP (Revision 0.2):**
+MB-01–MB-10 обязательны для текущей реализации.
+MB-16 применяется к исходным цитатам, MB-18 — к бесплатной
+серверной интеграции OpenRouter.
+MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
+в MB-18 относятся к Post-MVP.
+Ниже сохранены перспективные требования, но они
+не являются обязательствами текущего релиза.
+
 ### Цель и границы
 
-Перевести неструктурированный текст встречи в проверяемый протокол. Модель анализирует, а не принимает решения за людей. Основа — требования тестового задания (пересказ; без данных нанимателя). Статус требований ниже: принято; реализация и проверки пока не выполнены.
+Перевести неструктурированный текст встречи в проверяемый протокол. Модель анализирует, а не принимает решения за людей. Основа — требования тестового задания (пересказ; без данных нанимателя). Статус реализации и доказательства приведены в ROADMAP.md.
 
 ### Обязательное ядро задания
 
@@ -22,7 +31,7 @@
 | MB-06 | При ошибке — понятное предупреждение и возможность повторить запрос; исходный текст сохраняется в текущем рабочем сеансе. |
 | MB-07 | Публично проверяемое развёртывание, исходники, README (запуск, зависимости, переменные окружения, решения, ограничения и улучшения), видео с включённой камерой и объяснением продукта. |
 
-### Согласованные расширения
+### Дополнения MVP и перспективные требования
 
 | ID | Требование |
 | --- | --- |
@@ -54,9 +63,18 @@
 
 ## English version
 
+**Current MVP scope (Revision 0.2):**
+MB-01–MB-10 are in scope.
+MB-16 applies to original excerpts; MB-18 applies to free
+server-side OpenRouter integration.
+MB-11–MB-15, MB-17, edit provenance in MB-16 and BYOK/Ollama
+in MB-18 are Post-MVP.
+Future requirements are retained below but are not
+current-release commitments.
+
 ### Objective and boundaries
 
-Transform unstructured meeting text into a verifiable brief. The model analyzes; it does not make decisions on behalf of participants. The assignment requirements below are paraphrased without employer data. Requirements are agreed; implementation and testing are pending.
+Transform unstructured meeting text into a verifiable brief. The model analyzes; it does not make decisions on behalf of participants. The assignment requirements below are paraphrased without employer data. Implementation status and evidence are listed in ROADMAP.md.
 
 ### Mandatory assignment core
 
@@ -70,7 +88,7 @@ Transform unstructured meeting text into a verifiable brief. The model analyzes;
 | MB-06 | Clear errors and retry; retain the transcript in the current working session. |
 | MB-07 | Publicly testable deployment, source code, README (setup, dependencies, environment, decisions, limitations and improvements), and webcam-on video explaining the product. |
 
-### Agreed extensions
+### MVP additions and future requirements
 
 | ID | Requirement |
 | --- | --- |
