@@ -1,12 +1,12 @@
 # Визуальная система / Design system
 
-**MB-001 · Revision 0.5 · 2026-12-22**
+**MB-001 · Revision 0.6 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.5):** сохранить текущую
+**Границы MVP (Revision 0.6):** сохранить текущую
 компоновку, состояния ввода, обработки, результата и ошибки.
 Настройки модели, вход, ЛК, редактирование, сохранение
 и экспорт отложены. Неактивные элементы и Mock-панель
@@ -43,7 +43,7 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 - Processing: индикатор, блокировка повторной отправки; понятный статус.
 - Success: раздельные разделы, ручная корректировка, экспорт.
 - No tasks: явно сообщить об отсутствии задач.
-- Error: доступное сообщение и повтор; введённый текст не теряется.
+- Error: доступное сообщение и повтор; введённый текст не теряется. F6.2: при 429 отображается «Достигнут лимит запросов. Попробуйте позже.»
 - Unsaved: предложить явное сохранение только авторизованным.
 - Archived: дата истечения, продление, экспорт, удаление.
 - Guest: архив недоступен; пояснение возможностей гостя.
@@ -59,7 +59,7 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 
 ## English version
 
-**MVP scope (Revision 0.5):** retain the current layout,
+**MVP scope (Revision 0.6):** retain the current layout,
 input, processing, result and error states.
 Model settings, sign-in, account, editing, saving
 and export are deferred. Unavailable controls
@@ -96,7 +96,7 @@ Results appear after processing or in an explicitly labeled example. The task ar
 - Processing: indicator, suppress duplicate submit; clear status.
 - Success: separate sections, human edits, export.
 - No tasks: explicit absence message.
-- Error: accessible notice and retry; retain input.
+- Error: accessible notice and retry; retain input. F6.2: HTTP 429 displays a dedicated rate-limit notice.
 - Unsaved: offer explicit save only to authenticated users.
 - Archived: expiry date, extension, export, delete.
 - Guest: no archive; explain guest capabilities.

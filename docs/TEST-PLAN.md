@@ -1,12 +1,12 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.5 · 2026-12-22**
+**MB-001 · Revision 0.6 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Revision 0.5:** обязательные проверки относятся к MVP.
+**Revision 0.6:** обязательные проверки относятся к MVP.
 T09–T13 отложены. Vitest и Playwright остаются кандидатами,
 а не установленными зависимостями. Ручная проверка Mock
 не доказывает корректность реальной модели.
@@ -45,6 +45,10 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 
 `12d8a12`: typecheck и production build PASS (компиляция 1003 мс, TypeScript 492 мс, запуск 221 мс). Скриншоты двух live-сценариев подтверждают резюме, договорённости, вопросы, две задачи с ответственными и отсутствие задач во втором сценарии; desktop и раскрытые цитаты проверены. Пустой ввод, offline-ошибка, сохранение текста и повтор подтверждены владельцем. MB-10 PARTIAL: зависимость осталась в описании, поле порядка пустое; формулировка срока варьируется. Инструментальный тест параллельных запросов, серверные сетевые отказы, quota/timeout, аудит секретов в bundle/logs и публичная защита не подтверждены. Mobile — Post-MVP по решению владельца. Полный нормативный preflight не подтверждён.
 
+### Доказательства F6.2 (2026-12-22)
+
+`a48d705`: 9/9 HTTP-проверок тела (включая 2 chunked), 4/4 mock-проверок адаптеров, 3/3 прямых проверок маршрута с подменой fetch (429, 503→500, без повторов). Typecheck, diff-check, production build PASS; компиляция 7,9 с, запуск 237 мс. Скриншот UI с искусственным 429 подтверждает сообщение, сохранение текста и кнопку повтора. Клиентские повторы отдельно не измерены. Реальная квота не исчерпывалась; WAF, публичный деплой и полный аудит секретов ожидаются. Скрипты интерактивные, не сохранены. Полный нормативный preflight не подтверждён.
+
 ### Методика и доказательства
 
 Vitest: чистые функции, контракт и mock HTTP; Playwright: пользовательские состояния и сквозные сценарии. Реальные тесты провайдера/почты/развёртывания отдельно от mock и только при доступе. Проверка retention с управляемыми часами, а не ожиданием месяца. Каждый запуск фиксирует дату, branch/commit, точную команду и фактический результат, ограничения, список changed files. Запросы live — только после согласованного подключения и лимитов. Никаких ключей/личных данных в артефактах.
@@ -58,7 +62,7 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ## English version
 
-**Revision 0.5:** required checks cover the MVP.
+**Revision 0.6:** required checks cover the MVP.
 T09–T13 are deferred. Vitest and Playwright remain candidates,
 not installed dependencies. Manual mock checks do not prove
 live model correctness. F2 evidence is listed in ROADMAP.md.
@@ -95,6 +99,10 @@ Implementation `6b681ba`: typecheck and production build PASS (compile 10.4 s); 
 ### F5 evidence (2026-12-22)
 
 `12d8a12`: typecheck and production build PASS (compile 1003 ms, TypeScript 492 ms, startup 221 ms). Screenshots of two live scenarios confirm summary, decisions, questions, two assigned tasks and no tasks in the second scenario; desktop and expanded excerpts reviewed. Empty input, offline error, input retention and retry confirmed by owner. MB-10 PARTIAL: dependency retained in description but order field empty; deadline wording varies. Instrumented duplicate-request test, server network failures, quota/timeout, bundle/log secret audit and public protection unverified. Mobile deferred to Post-MVP by owner. Full normative preflight unconfirmed.
+
+### F6.2 evidence (2026-12-22)
+
+`a48d705`: 9/9 HTTP body checks (including 2 chunked), 4/4 mocked adapter checks, 3/3 direct route checks with mocked fetch (429, 503→500, no retries). Typecheck, diff-check and production build PASS; compile 7.9 s, startup 237 ms. Simulated 429 UI screenshot confirms notice, retained input and retry button. Client retries not separately instrumented. Real quota was not exhausted; WAF, public deployment and full secret audit pending. Interactive scripts not retained. Full normative preflight unconfirmed.
 
 ### Method and evidence
 

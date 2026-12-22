@@ -1,6 +1,6 @@
 # Дорожная карта / Roadmap
 
-**MB-001 · Revision 0.5 · 2026-12-22**
+**MB-001 · Revision 0.6 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
@@ -16,7 +16,7 @@
 | F3 | Локальный API, валидация, сервис анализа, MockAnalyzer, подготовленный промпт, проверка результата и ошибки | HTTP, JSON, contracts | PUBLISHED |
 | F4 | Groq, GPT-OSS 120B, серверный ключ, адаптер, два live-сценария | LLM integration | PUBLISHED |
 | F5 | UI/API интеграция, удаление Mock-панели и неработающих элементов, сквозная приёмка | Integration | PUBLISHED |
-| F6 | Проверка условий Vercel, публичный деплой, защита ключа и API-лимитов | Deployment | PLANNED |
+| F6 | Проверка условий Vercel, публичный деплой, защита ключа и API-лимитов | Deployment | IN PROGRESS |
 | F7 | Финальный README, доказательства, публичная ссылка и видео с камерой | Delivery | PLANNED |
 
 Сначала обязательный цикл тестового задания (F1–F7), затем дополнения. Если бюджет/инфраструктура не позволяет, не объявлять неподтверждённое завершённым; согласовать границы. Не публиковать частные рабочие данные. Время реализации и используемые AI-инструменты записываются по факту.
@@ -27,8 +27,8 @@
 | --- | --- | --- |
 | O-01 | RESOLVED: версии закреплены, создан новый каркас без переноса черновика | F1 |
 | O-02 | Мобильная адаптация и приёмка отложены владельцем | Post-MVP |
-| O-03 | RESOLVED: HTTP-схема, локальные лимиты и ошибки; интерфейс и таймаут реализованы F4; сетевые тесты и лимит сырого тела остаются на F6 | F3 / F4–F6 |
-| O-04 | Groq выбран и проверен локально; бесплатная квота аккаунта и защита от исчерпания открыты | F6 |
+| O-03 | RESOLVED: HTTP-схема, локальные лимиты и ошибки; интерфейс и таймаут реализованы F4; лимит сырого тела и 429 проверены на F6.2; сетевые тесты провайдера остаются открыты | F3 / F4–F6 |
+| O-04 | Groq выбран и проверен локально; бесплатная квота аккаунта подтверждена; WAF и публичная приёмка открыты | F6 |
 | O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | Post-MVP |
 | O-06 | Email OTP/ссылка/пароль, SMTP, проверка бесплатных ограничений Supabase, политики RLS и схема | Post-MVP |
 | O-07 | Планировщик, идемпотентность уведомлений, удаление/резервные копии, поведение гонок | Post-MVP |
@@ -101,7 +101,7 @@
 | F3 | Local API, validation, analysis service, MockAnalyzer, prepared prompt, result validation and errors | HTTP, JSON, contracts | PUBLISHED |
 | F4 | Groq, GPT-OSS 120B, server key, adapter, two live scenarios | LLM integration | PUBLISHED |
 | F5 | UI/API integration, remove mock panel and unavailable controls, end-to-end acceptance | Integration | PUBLISHED |
-| F6 | Verify Vercel terms, public deployment, key security and API quota protection | Deployment | PLANNED |
+| F6 | Verify Vercel terms, public deployment, key security and API quota protection | Deployment | IN PROGRESS |
 | F7 | Final README, evidence, public link and camera-on video | Delivery | PLANNED |
 
 First complete the assignment core (F1–F7), then extensions. If budget/infrastructure prevents delivery, do not claim unverified capability; agree on boundaries. Do not publish private working data. Record development time and AI tools as actually used.
@@ -112,8 +112,8 @@ First complete the assignment core (F1–F7), then extensions. If budget/infrast
 | --- | --- | --- |
 | O-01 | RESOLVED: versions pinned; fresh scaffold created without importing the draft | F1 |
 | O-02 | Mobile adaptation and acceptance deferred by owner | Post-MVP |
-| O-03 | RESOLVED: HTTP schema, local limits and errors; provider interface and timeout implemented in F4; network tests and raw body limits remain F6 | F3 / F4–F6 |
-| O-04 | Groq selected and locally verified; account free quota and abuse protection remain open | F6 |
+| O-03 | RESOLVED: HTTP schema, local limits and errors; provider interface and timeout implemented in F4; raw body limits and 429 verified at F6.2; provider network tests remain open | F3 / F4–F6 |
+| O-04 | Groq selected and locally verified; account free quota confirmed; WAF and public acceptance remain open | F6 |
 | O-05 | Export libraries, long/multilingual document behavior | Post-MVP |
 | O-06 | Email OTP/link/password, SMTP, Supabase free limits, RLS policies and schema | Post-MVP |
 | O-07 | Scheduler, notification idempotency, deletion/backups and race behavior | Post-MVP |

@@ -1,17 +1,17 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.5 · 2026-12-22**
+**MB-001 · Revision 0.6 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Текущая архитектурная граница (Revision 0.5):**
+**Текущая архитектурная граница (Revision 0.6):**
 Next.js, React, TypeScript, локальный серверный API,
 сервис анализа и GroqProvider. F4 подключён к GPT-OSS 120B; MockAnalyzer сохранён для тестов.
 PostgreSQL, Supabase Auth, архив, retention, экспорт
 и BYOK — перспективная архитектура, не текущие зависимости.
-Vercel остаётся кандидатом для деплоя.
+Vercel Hobby выбран; публичный деплой ещё не выполнен.
 Ниже сохранены исходные архитектурные решения для расширения.
 
 ### Технологический стек MVP и Post-MVP
@@ -31,6 +31,10 @@ POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, tr
 ### Реализованный поток F5
 
 `page.tsx` → `LiveMeetingWorkspace` (client boundary) → `MeetingWorkspace` → `useMeetingAnalysis` → `analysisClient.ts` → POST /api/analyze. HTTP-адаптер использует fetch и общий контракт типов; при ошибке hook сохраняет текст и позволяет повторить запрос. Синхронный ref защищает от повторного запуска в одном экземпляре UI, но не ограничивает публичный API. Mock и ResultToolbar сохранены вне основной страницы. Название модели в шапке статическое; синхронизировать при изменении GROQ_MODEL.
+
+### Защита F6.2
+
+API читает поток до 128 КиБ перед JSON.parse; превышение возвращает 413. ProviderRateLimitError преобразуется в HTTP 429; клиент распознаёт 429 до разбора JSON, включая ответ WAF. Hook сохраняет ввод и показывает специальное сообщение. WAF 3 запроса/мин на IP запланирован, не настроен. Глобального распределённого лимитера нет.
 
 ### Целевые потоки (F4–F5 и Post-MVP)
 
@@ -101,12 +105,14 @@ POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспе
 
 ## English version
 
-**Current architecture boundary (Revision 0.5):**
+F6.2 protection: stream HTTP body up to 128 KiB before JSON parsing; overflow returns 413. ProviderRateLimitError maps to HTTP 429; client checks 429 before JSON parsing, including WAF responses. Hook retains input and displays a dedicated notice. WAF 3 requests/minute per IP is planned, not configured. No global distributed limiter.
+
+**Current architecture boundary (Revision 0.6):**
 Next.js, React, TypeScript, local server API,
 analysis service and GroqProvider. F4 integrates GPT-OSS 120B; MockAnalyzer remains for tests.
 PostgreSQL, Supabase Auth, archive, retention, export
 and BYOK are future architecture, not current dependencies.
-Vercel remains a deployment candidate.
+Vercel Hobby is selected; public deployment remains pending.
 Original architecture decisions are retained below.
 
 ### MVP and Post-MVP technology stack

@@ -1,7 +1,7 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F5 published · Live application verified locally · Deployment pending.
+**Status / Статус:** F6.2 published · Live application and local API protection verified · Deployment pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
 
@@ -16,7 +16,7 @@ Meeting Brief преобразует расшифровку встречи в р
 Требуется реальная фронтирная модель OpenAI, Anthropic или DeepSeek.
 
 **MVP:** анализ без регистрации, серверная интеграция подходящей
-модели GPT-OSS 120B через Groq; бесплатная квота аккаунта ещё не подтверждена,
+модели GPT-OSS 120B через Groq; бесплатная квота аккаунта подтверждена на 2026-12-22,
 валидация, обработка ошибок, публичный деплой и видео с камерой.
 
 **Post-MVP:** редактирование, экспорт, авторизация, архив,
@@ -36,7 +36,7 @@ agreements, open questions and an action plan.
 A real frontier OpenAI, Anthropic or DeepSeek model is required.
 
 **MVP:** analysis without registration, server-side integration
-of GPT-OSS 120B via Groq; the account's free quota remains unverified,
+of GPT-OSS 120B via Groq; the account's free quota was confirmed on 2026-12-22,
 validation, error recovery, public deployment and camera-on video.
 
 **Post-MVP:** editing, export, authentication, archive,
@@ -49,9 +49,13 @@ of responsibilities and verifiable AI-assisted development.
 
 Авторизация OpenRouter заблокирована; владелец согласовал Groq. GPT-OSS относится к OpenAI, но соответствие требованию фронтирной модели не подтверждено.
 
-**F5:** [implementation `12d8a12`](https://github.com/ExeteoS/Engineering-Challenges/commit/12d8a12c400933041c8f462b03e3287510d6237e). Desktop live analysis, empty input, no-task result, evidence display and offline/retry recovery verified locally. Deadline wording and dependency extraction may vary; mobile acceptance is Post-MVP. Public quota protection remains pending.
+**F5:** [implementation `12d8a12`](https://github.com/ExeteoS/Engineering-Challenges/commit/12d8a12c400933041c8f462b03e3287510d6237e). Desktop live analysis, empty input, no-task result, evidence display and offline/retry recovery verified locally. Deadline wording and dependency extraction may vary; mobile acceptance is Post-MVP. Public quota protection remained pending at F5.
 
-Локально проверены desktop, реальный анализ, пустой ввод, отсутствие задач, цитаты и восстановление после сетевой ошибки. Формулировки сроков и зависимости могут извлекаться нестабильно; мобильная приёмка отложена. Защита публичной квоты ещё не реализована.
+Локально проверены desktop, реальный анализ, пустой ввод, отсутствие задач, цитаты и восстановление после сетевой ошибки. Формулировки сроков и зависимости могут извлекаться нестабильно; мобильная приёмка отложена. На F5 защита публичной квоты ещё не была реализована.
+
+**F6.1–F6.2:** [API protection `a48d705`](https://github.com/ExeteoS/Engineering-Challenges/commit/a48d705f92fc419ae01bc5a2418350f64782fefd). Groq Free and Vercel Hobby account plans confirmed; 16/16 local functional checks, production build and simulated 429 UI acceptance passed. Public deployment and WAF pending.
+
+Groq Free и Vercel Hobby подтверждены в кабинетах владельца; 16/16 локальных проверок, production build и UI с имитацией 429 пройдены. Публичный деплой и WAF ожидаются. См. [F6 deployment notes](docs/F6-DEPLOYMENT.md).
 
 ## Документация / Documentation
 

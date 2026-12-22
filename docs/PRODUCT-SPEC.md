@@ -1,15 +1,15 @@
 # Продуктовая спецификация / Product specification
 
-**MB-001 · Revision 0.5 · 2026-12-22**
+**MB-001 · Revision 0.6 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы текущего MVP (Revision 0.5):**
+**Границы текущего MVP (Revision 0.6):**
 MB-01–MB-10 обязательны для текущей реализации.
 MB-16 применяется к исходным цитатам, MB-18 — к бесплатной
-серверной интеграции Groq (бесплатная квота требует проверки).
+серверной интеграции Groq (бесплатная квота аккаунта подтверждена на 2026-12-22).
 MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 в MB-18 относятся к Post-MVP.
 Ниже сохранены перспективные требования, но они
@@ -47,7 +47,7 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 | MB-15 | Пользователь может редактировать протокол, добавлять и удалять задачи перед сохранением или экспортом; правки не вызывают LLM. |
 | MB-16 | Для договорённостей и задач — раскрываемые исходные фрагменты. Проверка буквального присутствия в тексте; правки помечаются, цитата не представляется подтверждением изменённого текста. |
 | MB-17 | PDF, DOCX, Markdown формируются из единого итогового результата; повторный экспорт из архива без вызова модели. |
-| MB-18 | Гостевой режим через Groq с GPT-OSS 120B; бесплатная квота требует проверки; BYOK для собственных ключей. Ollama — позднее, не обязательство первой версии. |
+| MB-18 | Гостевой режим через Groq с GPT-OSS 120B; бесплатная квота аккаунта подтверждена на 2026-12-22; BYOK для собственных ключей. Ollama — позднее, не обязательство первой версии. |
 
 ### Сценарий и состояния
 
@@ -65,10 +65,10 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 
 ## English version
 
-**Current MVP scope (Revision 0.5):**
+**Current MVP scope (Revision 0.6):**
 MB-01–MB-10 are in scope.
 MB-16 applies to original excerpts; MB-18 applies to free
-server-side Groq integration (free quota requires verification).
+server-side Groq integration (account free quota confirmed on 2026-12-22).
 MB-11–MB-15, MB-17, edit provenance in MB-16 and BYOK/Ollama
 in MB-18 are Post-MVP.
 Future requirements are retained below but are not
@@ -106,7 +106,7 @@ F4 decision: the owner approved Groq instead of OpenRouter/DeepSeek because auth
 | MB-15 | User can edit the brief, add and remove tasks before saving or exporting; edits do not invoke the LLM. |
 | MB-16 | Expandable original excerpts for agreements and tasks. Verify literal presence in transcript; mark edits, and do not represent old quotes as proof of edited text. |
 | MB-17 | PDF, DOCX and Markdown generated from a single final result; re-export archived records without calling the model. |
-| MB-18 | Guest access via Groq with GPT-OSS 120B; free quota requires verification; BYOK for personal keys. Ollama is a later option, not a first-version commitment. |
+| MB-18 | Guest access via Groq with GPT-OSS 120B; account free quota confirmed on 2026-12-22; BYOK for personal keys. Ollama is a later option, not a first-version commitment. |
 
 ### Flow and states
 
