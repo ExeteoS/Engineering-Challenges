@@ -1,12 +1,12 @@
 # Продуктовая спецификация / Product specification
 
-**MB-001 · Revision 0.4 · 2026-12-22**
+**MB-001 · Revision 0.5 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы текущего MVP (Revision 0.4):**
+**Границы текущего MVP (Revision 0.5):**
 MB-01–MB-10 обязательны для текущей реализации.
 MB-16 применяется к исходным цитатам, MB-18 — к бесплатной
 серверной интеграции Groq (бесплатная квота требует проверки).
@@ -19,7 +19,7 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 
 Перевести неструктурированный текст встречи в проверяемый протокол. Модель анализирует, а не принимает решения за людей. Основа — требования тестового задания (пересказ; без данных нанимателя). Статус реализации и доказательства приведены в ROADMAP.md.
 
-Решение F4: владелец согласовал Groq вместо OpenRouter/DeepSeek из-за недоступной авторизации и отсутствия бесплатной DeepSeek в полученном каталоге. MB-02 сохраняет исходное требование задания; соответствие GPT-OSS критерию фронтирной модели не подтверждено. F4 реализует серверную часть, F5 — клиентскую.
+Решение F4: владелец согласовал Groq вместо OpenRouter/DeepSeek из-за недоступной авторизации и отсутствия бесплатной DeepSeek в полученном каталоге. MB-02 сохраняет исходное требование задания; соответствие GPT-OSS критерию фронтирной модели не подтверждено. F4 реализовал серверную часть, F5 подключил клиент. Мобильная адаптация и её приёмка отложены в Post-MVP; desktop остаётся целью MVP.
 
 ### Обязательное ядро задания
 
@@ -65,7 +65,7 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 
 ## English version
 
-**Current MVP scope (Revision 0.4):**
+**Current MVP scope (Revision 0.5):**
 MB-01–MB-10 are in scope.
 MB-16 applies to original excerpts; MB-18 applies to free
 server-side Groq integration (free quota requires verification).
@@ -78,7 +78,7 @@ current-release commitments.
 
 Transform unstructured meeting text into a verifiable brief. The model analyzes; it does not make decisions on behalf of participants. The assignment requirements below are paraphrased without employer data. Implementation status and evidence are listed in ROADMAP.md.
 
-F4 decision: the owner approved Groq instead of OpenRouter/DeepSeek because authorization was blocked and the retrieved catalog lacked free DeepSeek. MB-02 retains the original assignment requirement; GPT-OSS frontier-model compliance is unverified. F4 implements the backend; F5 integrates the client.
+F4 decision: the owner approved Groq instead of OpenRouter/DeepSeek because authorization was blocked and the retrieved catalog lacked free DeepSeek. MB-02 retains the original assignment requirement; GPT-OSS frontier-model compliance is unverified. F4 implemented the backend; F5 connected the client. Mobile adaptation and acceptance are deferred to Post-MVP; desktop remains the MVP target.
 
 ### Mandatory assignment core
 

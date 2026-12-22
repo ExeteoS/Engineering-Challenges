@@ -1,7 +1,7 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F4 published · Live backend verified locally · UI integration pending.
+**Status / Статус:** F5 published · Live application verified locally · Deployment pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
 
@@ -10,7 +10,7 @@
 Meeting Brief преобразует расшифровку встречи в резюме,
 договорённости, открытые вопросы и план действий.
 
-**Статус:** интерфейс проверен на Mock; серверный API с Groq и GPT-OSS 120B проверен на двух реальных сценариях. Подключение UI (F5) и публичный деплой (F6) ещё не выполнены.
+**Статус:** интерфейс подключён к Groq/GPT-OSS 120B через серверный API. Локальная сквозная приёмка F5 завершена; публичный деплой (F6) ожидается.
 
 **Инженерный кейс:** тестовое задание для Junior Fullstack.
 Требуется реальная фронтирная модель OpenAI, Anthropic или DeepSeek.
@@ -30,7 +30,7 @@ Meeting Brief преобразует расшифровку встречи в р
 Meeting Brief transforms a meeting transcript into a summary,
 agreements, open questions and an action plan.
 
-**Status:** the UI is mock-verified; the Groq/GPT-OSS 120B backend passed two live scenarios locally. UI integration (F5) and public deployment (F6) remain pending.
+**Status:** the UI uses the Groq/GPT-OSS 120B backend. Local end-to-end acceptance F5 is complete; public deployment (F6) remains pending.
 
 **Engineering case:** a Junior Fullstack technical assignment.
 A real frontier OpenAI, Anthropic or DeepSeek model is required.
@@ -48,6 +48,10 @@ of responsibilities and verifiable AI-assisted development.
 **F4:** [implementation `6b681ba`](https://github.com/ExeteoS/Engineering-Challenges/commit/6b681ba786d8fcab8920a56f3c2a35de9c6fe407). OpenRouter authorization was blocked; the owner approved Groq as an alternative. GPT-OSS is an OpenAI model, but frontier-model compliance is not established.
 
 Авторизация OpenRouter заблокирована; владелец согласовал Groq. GPT-OSS относится к OpenAI, но соответствие требованию фронтирной модели не подтверждено.
+
+**F5:** [implementation `12d8a12`](https://github.com/ExeteoS/Engineering-Challenges/commit/12d8a12c400933041c8f462b03e3287510d6237e). Desktop live analysis, empty input, no-task result, evidence display and offline/retry recovery verified locally. Deadline wording and dependency extraction may vary; mobile acceptance is Post-MVP. Public quota protection remains pending.
+
+Локально проверены desktop, реальный анализ, пустой ввод, отсутствие задач, цитаты и восстановление после сетевой ошибки. Формулировки сроков и зависимости могут извлекаться нестабильно; мобильная приёмка отложена. Защита публичной квоты ещё не реализована.
 
 ## Документация / Documentation
 
@@ -82,8 +86,8 @@ npm run start
 Type checking: `npm run typecheck`.
 
 
-Для запуска необходим Node.js 22.x. Для Mock UI ключ не нужен; для POST /api/analyze необходим собственный Groq API-ключ. Не публикуйте .env.local. Текст отправляется внешнему провайдеру. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
+Для запуска необходим Node.js 22.x. Для анализа через интерфейс необходим собственный Groq API-ключ. Не публикуйте .env.local. Текст отправляется внешнему провайдеру. Результаты проверок и сведения об окружении приведены в отчёте F1. Не требуется API-ключ для чтения документации.
 
-Node.js 22.x is required. The mock UI needs no key; POST /api/analyze requires your own Groq API key. Never publish .env.local. Transcripts are sent to an external provider. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
+Node.js 22.x is required. Live analysis through the UI requires your own Groq API key. Never publish .env.local. Transcripts are sent to an external provider. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
 
 **Автор / Author:** Yaroslav (ExeteoS) Bogdanovich. AI-assisted engineering; implementation and validation claims will be supported by evidence.

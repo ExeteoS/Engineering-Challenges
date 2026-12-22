@@ -1,20 +1,20 @@
 # Визуальная система / Design system
 
-**MB-001 · Revision 0.4 · 2026-12-22**
+**MB-001 · Revision 0.5 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.4):** сохранить текущую
+**Границы MVP (Revision 0.5):** сохранить текущую
 компоновку, состояния ввода, обработки, результата и ошибки.
 Настройки модели, вход, ЛК, редактирование, сохранение
 и экспорт отложены. Неактивные элементы и Mock-панель
-исключить из публичного интерфейса на F5.
+исключены из основной страницы на F5.
 Ниже сохранена перспективная визуальная спецификация.
-Полная мобильная приёмка и аудит доступности не подтверждены.
+Мобильная адаптация и приёмка, расширенный аудит доступности — Post-MVP. Существующие адаптивные стили сохранены.
 
-F4: серверный Groq API проверен локально; UI пока Mock. На F5 заменить Mock-панель реальным клиентом, убрать неработающие настройки/вход/экспорт, уведомить об отправке текста внешней модели. Не обещать архив или экспорт.
+F5: реальный клиент подключён, недоступные настройки/вход/экспорт убраны, предупреждение об отправке текста внешней модели отображается. Desktop принят по скриншотам. Архив и экспорт не обещаются.
 
 ### Согласованное направление
 
@@ -59,15 +59,15 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 
 ## English version
 
-**MVP scope (Revision 0.4):** retain the current layout,
+**MVP scope (Revision 0.5):** retain the current layout,
 input, processing, result and error states.
 Model settings, sign-in, account, editing, saving
-and export are deferred. Remove unavailable controls
-and the mock panel from the public UI at F5.
+and export are deferred. Unavailable controls
+and the mock panel were removed from the main page at F5.
 The future visual specification is retained below.
-Full mobile acceptance and accessibility audit are unverified.
+Mobile adaptation and acceptance and extended accessibility audit are Post-MVP. Existing responsive styles are retained.
 
-F4: Groq backend locally verified; UI remains mock. At F5 replace mock panel with real client, remove unavailable settings/sign-in/export, disclose external model processing. Do not promise archive or export.
+F5: live client connected, unavailable settings/sign-in/export removed, external model processing notice displayed. Desktop accepted from screenshots. Archive and export are not promised.
 
 ### Agreed direction
 

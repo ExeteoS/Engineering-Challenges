@@ -1,12 +1,12 @@
 # Контракт данных / Data contract
 
-**MB-001 · Revision 0.4 · 2026-12-22**
+**MB-001 · Revision 0.5 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.4):** непустая расшифровка,
+**Границы MVP (Revision 0.5):** непустая расшифровка,
 структурированный результат и серверная валидация.
 Модель выбирается серверной конфигурацией.
 Пользовательский выбор модели, BYOK, название архивной
@@ -24,7 +24,9 @@ HTTP-контракт, лимиты и формат sequence закреплен�
 
 ### HTTP-контракт F3
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. Сетевые ограничения и ограничение сырого HTTP-тела ещё не реализованы. F3 обслуживал две mock-фикстуры; F4 использует реальную модель Groq. Таймаут 30 с, ошибки провайдера/JSON/валидации возвращаются как безопасный HTTP 500.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. Ограничение частоты запросов и сырого HTTP-тела ещё не реализованы. F3 обслуживал две mock-фикстуры; F4 использует реальную модель Groq. Таймаут 30 с, ошибки провайдера/JSON/валидации возвращаются как безопасный HTTP 500.
+
+F5: HTTP-клиент отправляет исходный текст, принимает успешный ответ и передаёт ошибки hook. Типизация JSON на клиенте не является runtime-валидацией; результат проверяется сервером. Контракт не изменён.
 
 ### Пример контракта модели (JSON, иллюстрация, не исполняемый тест)
 
@@ -105,7 +107,7 @@ HTTP-контракт, лимиты и формат sequence закреплен�
 
 ## English version
 
-**MVP scope (Revision 0.4):** non-empty transcript,
+**MVP scope (Revision 0.5):** non-empty transcript,
 structured result and server-side validation.
 The model is selected by server configuration.
 User model selection, BYOK, archive title, manual edits,
@@ -122,7 +124,9 @@ MVP input: a non-empty transcript is required; the model is selected by the serv
 
 ### F3 HTTP contract
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. Network limits and raw HTTP body limits are not implemented yet. F3 served two mock fixtures; F4 uses the live Groq model. Timeout is 30 s; provider/JSON/validation failures return a safe HTTP 500.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. Rate limiting and raw HTTP body limits are not implemented yet. F3 served two mock fixtures; F4 uses the live Groq model. Timeout is 30 s; provider/JSON/validation failures return a safe HTTP 500.
+
+F5: the HTTP client sends original text, accepts successful responses and propagates errors to the hook. Client JSON typing is not runtime validation; results are validated on the server. The contract is unchanged.
 
 ### Model contract example (JSON, illustrative, not an executed test)
 

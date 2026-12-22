@@ -1,12 +1,12 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.4 · 2026-12-22**
+**MB-001 · Revision 0.5 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Текущая архитектурная граница (Revision 0.4):**
+**Текущая архитектурная граница (Revision 0.5):**
 Next.js, React, TypeScript, локальный серверный API,
 сервис анализа и GroqProvider. F4 подключён к GPT-OSS 120B; MockAnalyzer сохранён для тестов.
 PostgreSQL, Supabase Auth, архив, retention, экспорт
@@ -22,11 +22,15 @@ MVP: Next.js (React, TypeScript, Node.js), GitHub; Groq на F4. Post-MVP: Postg
 
 ### Исторический поток F3
 
-HTTP POST → `src/app/api/analyze/route.ts` (JSON и ввод) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON-ответ. Типы: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` подготовлен, но не вызывается. UI пока использует собственный Mock; подключение HTTP-клиента — F5. Общий серверный интерфейс и Groq реализованы в F4. Нет внешних запросов, ключей или новых зависимостей.
+HTTP POST → `src/app/api/analyze/route.ts` (JSON и ввод) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON-ответ. Типы: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` подготовлен, но не вызывается. На F3 UI использовал собственный Mock; HTTP-клиент реализован в F5. Общий серверный интерфейс и Groq реализованы в F4. Нет внешних запросов, ключей или новых зависимостей.
 
 ### Реализованный поток F4
 
-POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 с, 4096 токенов генерации, reasoning low, JSON object, finish_reason stop; без повторов и fallback. GROQ_API_KEY и GROQ_MODEL задаются на сервере. UI остаётся Mock до F5.
+POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 с, 4096 токенов генерации, reasoning low, JSON object, finish_reason stop; без повторов и fallback. GROQ_API_KEY и GROQ_MODEL задаются на сервере. На F4 UI оставался Mock; F5 подключил реальный API.
+
+### Реализованный поток F5
+
+`page.tsx` → `LiveMeetingWorkspace` (client boundary) → `MeetingWorkspace` → `useMeetingAnalysis` → `analysisClient.ts` → POST /api/analyze. HTTP-адаптер использует fetch и общий контракт типов; при ошибке hook сохраняет текст и позволяет повторить запрос. Синхронный ref защищает от повторного запуска в одном экземпляре UI, но не ограничивает публичный API. Mock и ResultToolbar сохранены вне основной страницы. Название модели в шапке статическое; синхронизировать при изменении GROQ_MODEL.
 
 ### Целевые потоки (F4–F5 и Post-MVP)
 
@@ -97,7 +101,7 @@ POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспе
 
 ## English version
 
-**Current architecture boundary (Revision 0.4):**
+**Current architecture boundary (Revision 0.5):**
 Next.js, React, TypeScript, local server API,
 analysis service and GroqProvider. F4 integrates GPT-OSS 120B; MockAnalyzer remains for tests.
 PostgreSQL, Supabase Auth, archive, retention, export
@@ -113,11 +117,15 @@ A modular monolith: one web application with server APIs and separation by respo
 
 ### Historical F3 flow
 
-HTTP POST → `src/app/api/analyze/route.ts` (JSON and input) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON response. Types: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` is prepared but not invoked. UI still uses its own mock; HTTP client integration is F5. Shared server provider interface and Groq are implemented in F4. No external calls, keys or new dependencies.
+HTTP POST → `src/app/api/analyze/route.ts` (JSON and input) → `analysisService.ts` → `MockAnalyzer` → `resultValidator.ts` → JSON response. Types: `src/types/api.ts`, `src/types/meeting.ts`. `prompt.ts` is prepared but not invoked. At F3 the UI used its own mock; the HTTP client was implemented in F5. Shared server provider interface and Groq are implemented in F4. No external calls, keys or new dependencies.
 
 ### Implemented F4 flow
 
-POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 s, 4096 completion tokens, low reasoning, JSON object, finish_reason stop; no retries or fallback. GROQ_API_KEY and GROQ_MODEL are server configuration. UI remains mock until F5.
+POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, transcript) → Groq API → JSON.parse → ResultValidator → MeetingResult. Native fetch, 30 s, 4096 completion tokens, low reasoning, JSON object, finish_reason stop; no retries or fallback. GROQ_API_KEY and GROQ_MODEL are server configuration. At F4 the UI remained mock; F5 connected the live API.
+
+### Implemented F5 flow
+
+`page.tsx` → `LiveMeetingWorkspace` (client boundary) → `MeetingWorkspace` → `useMeetingAnalysis` → `analysisClient.ts` → POST /api/analyze. The HTTP adapter uses fetch and shared types; on failure the hook retains input and allows retry. A synchronous ref prevents duplicate starts within one UI instance, not public API abuse. Mock and ResultToolbar remain outside the main page. The model label is static; synchronize it when GROQ_MODEL changes.
 
 ### Target flows (F4–F5 and Post-MVP)
 

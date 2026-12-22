@@ -1,18 +1,18 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.4 · 2026-12-22**
+**MB-001 · Revision 0.5 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Revision 0.4:** обязательные проверки относятся к MVP.
+**Revision 0.5:** обязательные проверки относятся к MVP.
 T09–T13 отложены. Vitest и Playwright остаются кандидатами,
 а не установленными зависимостями. Ручная проверка Mock
 не доказывает корректность реальной модели.
 Доказательства F2 приведены в ROADMAP.md.
 
-**Таблица ниже описывает план приёмки; фактические результаты F3 приведены отдельно.** Отдельные mock-проверки раннего закрытого черновика не относятся автоматически к финальной реализации.
+**Таблица ниже описывает план приёмки; фактические результаты F3–F5 приведены отдельно.** Отдельные mock-проверки раннего закрытого черновика не относятся автоматически к финальной реализации.
 
 | ID | Требования | Проверка и ожидаемый результат |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 | T11 | MB-12–14 | **Post-MVP:** Два тестовых аккаунта: попытка чтения/экспорта/продления/удаления чужой записи отвергается сервером и RLS. |
 | T12 | MB-14 | **Post-MVP:** Day 0/27/30 с управляемыми часами: уведомление за 3 дня, продление +30 от expiry, удаление без продления, ручное удаление. Повтор/гонка job и продления не удаляют продлённую запись. |
 | T13 | MB-17 | **Post-MVP:** Один результат в PDF, DOCX, Markdown: читаемость кириллицы и длинных строк, одинаковые разделы, даты и provenance; нет LLM-вызова. Повторный экспорт архива после обновления страницы. |
-| T14 | MB-08 | Базовая проверка desktop/mobile, читаемости, фокуса и ошибок. Расширенный аудит: Post-MVP. |
+| T14 | MB-08 | Базовая проверка desktop, читаемости, фокуса и ошибок. Mobile и расширенный аудит: Post-MVP. |
 | T15 | MB-18 | Бесплатные лимиты, недоступная модель, защита ключа в bundle/ответах/логах, отсутствие платного fallback. BYOK и выбор провайдера: Post-MVP. |
 | T16 | MB-07 | С нуля установить зависимости, запустить по README, проверить публичную ссылку гостем; видео с камерой, показать архитектуру и ограничения. |
 
@@ -40,6 +40,10 @@ T09–T13 отложены. Vitest и Playwright остаются кандида
 ### Доказательства F4 (2026-12-22)
 
 Реализация `6b681ba`: typecheck и production build PASS (компиляция 10,4 с); запуск 245 мс. Два live POST /api/analyze: две задачи с несколькими ответственными и зависимостью; встреча без задач, отклонённое предложение и открытый вопрос. 6/6 цитат дословны. Срок «к среде» нормализован до «среда»: MB-10 частично. Пустой ввод и неверный JSON 400, превышение 413; отсутствие ключа PASS по подтверждению владельца. Сетевые отказы, quota, timeout, повреждённый ответ провайдера, английский live, injection, bundle/log audit, мобильная приёмка и бесплатная квота не проверены. Полный нормативный preflight не завершён. UI/API — F5; защита публичной квоты и HTTP-тела — F6. Интерактивные тесты, не сохранённые скрипты.
+
+### Доказательства F5 (2026-12-22)
+
+`12d8a12`: typecheck и production build PASS (компиляция 1003 мс, TypeScript 492 мс, запуск 221 мс). Скриншоты двух live-сценариев подтверждают резюме, договорённости, вопросы, две задачи с ответственными и отсутствие задач во втором сценарии; desktop и раскрытые цитаты проверены. Пустой ввод, offline-ошибка, сохранение текста и повтор подтверждены владельцем. MB-10 PARTIAL: зависимость осталась в описании, поле порядка пустое; формулировка срока варьируется. Инструментальный тест параллельных запросов, серверные сетевые отказы, quota/timeout, аудит секретов в bundle/logs и публичная защита не подтверждены. Mobile — Post-MVP по решению владельца. Полный нормативный preflight не подтверждён.
 
 ### Методика и доказательства
 
@@ -54,12 +58,12 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ## English version
 
-**Revision 0.4:** required checks cover the MVP.
+**Revision 0.5:** required checks cover the MVP.
 T09–T13 are deferred. Vitest and Playwright remain candidates,
 not installed dependencies. Manual mock checks do not prove
 live model correctness. F2 evidence is listed in ROADMAP.md.
 
-**The table below describes the acceptance plan; observed F3 results are recorded separately.** Mock checks of the earlier private draft do not automatically apply to the final implementation.
+**The table below describes the acceptance plan; observed F3–F5 results are recorded separately.** Mock checks of the earlier private draft do not automatically apply to the final implementation.
 
 | ID | Requirements | Test and expected behavior |
 | --- | --- | --- |
@@ -76,7 +80,7 @@ live model correctness. F2 evidence is listed in ROADMAP.md.
 | T11 | MB-12–14 | **Post-MVP:** Two test accounts: attempts to read/export/extend/delete another's record rejected by server and RLS. |
 | T12 | MB-14 | **Post-MVP:** Day 0/27/30 with controlled clock: notify 3 days before, extend +30 from expiry, delete without renewal, manual delete. Retried job/extension race does not delete renewed entry. |
 | T13 | MB-17 | **Post-MVP:** Single result in PDF/DOCX/Markdown: readable Cyrillic and long lines, same sections, dates and provenance; no model call. Re-export archive after page reload. |
-| T14 | MB-08 | Basic desktop/mobile, readability, focus and error checks. Extended audit: Post-MVP. |
+| T14 | MB-08 | Basic desktop, readability, focus and error checks. Mobile and extended audit: Post-MVP. |
 | T15 | MB-18 | Free quotas, unavailable model, key security in bundle/responses/logs, no paid fallback. BYOK and provider selection: Post-MVP. |
 | T16 | MB-07 | Fresh dependency installation and README launch, public guest check; webcam-on video presenting architecture and limits. |
 
@@ -87,6 +91,10 @@ Implementation: `d205c1b`, branch `project/meeting-brief`. Owner's local checks:
 ### F4 evidence (2026-12-22)
 
 Implementation `6b681ba`: typecheck and production build PASS (compile 10.4 s); startup 245 ms. Two live POST /api/analyze scenarios: two tasks with multiple assignees and dependency; no tasks, rejected proposal and open question. 6/6 literal excerpts. Deadline wording normalized from “by Wednesday” to “Wednesday”: MB-10 partial. Blank input and invalid JSON 400, oversized 413; missing key PASS per owner confirmation. Network failures, quota, timeout, invalid provider output, English live, injection, bundle/log audit, mobile acceptance and free quota untested. Full normative preflight incomplete. UI/API at F5; public quota and raw body protection at F6. Interactive tests, no retained scripts.
+
+### F5 evidence (2026-12-22)
+
+`12d8a12`: typecheck and production build PASS (compile 1003 ms, TypeScript 492 ms, startup 221 ms). Screenshots of two live scenarios confirm summary, decisions, questions, two assigned tasks and no tasks in the second scenario; desktop and expanded excerpts reviewed. Empty input, offline error, input retention and retry confirmed by owner. MB-10 PARTIAL: dependency retained in description but order field empty; deadline wording varies. Instrumented duplicate-request test, server network failures, quota/timeout, bundle/log secret audit and public protection unverified. Mobile deferred to Post-MVP by owner. Full normative preflight unconfirmed.
 
 ### Method and evidence
 
