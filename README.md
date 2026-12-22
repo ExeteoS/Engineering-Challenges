@@ -1,16 +1,18 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F6.2 published · Live application and local API protection verified · Deployment pending.
+**Status / Статус:** F6 deployed and publicly tested · F7 video pending.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
+
+**[Live demo / Рабочее приложение](https://meeting-brief-ten.vercel.app)** · [User guide / Руководство](docs/USER-GUIDE.md) · [Deployment / Развёртывание](docs/F6-DEPLOYMENT.md)
 
 ## Русская версия
 
 Meeting Brief преобразует расшифровку встречи в резюме,
 договорённости, открытые вопросы и план действий.
 
-**Статус:** интерфейс подключён к Groq/GPT-OSS 120B через серверный API. Локальная сквозная приёмка F5 завершена; публичный деплой (F6) ожидается.
+**Статус:** интерфейс подключён к Groq/GPT-OSS 120B через серверный API. Локальная сквозная приёмка F5 завершена; публичный деплой (F6) проверен.
 
 **Инженерный кейс:** тестовое задание для Junior Fullstack.
 Требуется реальная фронтирная модель OpenAI, Anthropic или DeepSeek.
@@ -30,7 +32,7 @@ Meeting Brief преобразует расшифровку встречи в р
 Meeting Brief transforms a meeting transcript into a summary,
 agreements, open questions and an action plan.
 
-**Status:** the UI uses the Groq/GPT-OSS 120B backend. Local end-to-end acceptance F5 is complete; public deployment (F6) remains pending.
+**Status:** the UI uses the Groq/GPT-OSS 120B backend. Local end-to-end acceptance F5 is complete; public deployment (F6) verified.
 
 **Engineering case:** a Junior Fullstack technical assignment.
 A real frontier OpenAI, Anthropic or DeepSeek model is required.
@@ -53,9 +55,9 @@ of responsibilities and verifiable AI-assisted development.
 
 Локально проверены desktop, реальный анализ, пустой ввод, отсутствие задач, цитаты и восстановление после сетевой ошибки. Формулировки сроков и зависимости могут извлекаться нестабильно; мобильная приёмка отложена. На F5 защита публичной квоты ещё не была реализована.
 
-**F6.1–F6.2:** [API protection `a48d705`](https://github.com/ExeteoS/Engineering-Challenges/commit/a48d705f92fc419ae01bc5a2418350f64782fefd). Groq Free and Vercel Hobby account plans confirmed; 16/16 local functional checks, production build and simulated 429 UI acceptance passed. Public deployment and WAF pending.
+**F6.1–F6.2:** [API protection `a48d705`](https://github.com/ExeteoS/Engineering-Challenges/commit/a48d705f92fc419ae01bc5a2418350f64782fefd). Groq Free and Vercel Hobby account plans confirmed; 16/16 local functional checks, production build and simulated 429 UI acceptance passed. Public deployment and WAF subsequently verified at F6.
 
-Groq Free и Vercel Hobby подтверждены в кабинетах владельца; 16/16 локальных проверок, production build и UI с имитацией 429 пройдены. Публичный деплой и WAF ожидаются. См. [F6 deployment notes](docs/F6-DEPLOYMENT.md).
+Groq Free и Vercel Hobby подтверждены в кабинетах владельца; 16/16 локальных проверок, production build и UI с имитацией 429 пройдены. Публичный деплой и WAF впоследствии проверены на F6. См. [F6 deployment notes](docs/F6-DEPLOYMENT.md).
 
 ## Документация / Documentation
 
@@ -95,3 +97,12 @@ Type checking: `npm run typecheck`.
 Node.js 22.x is required. Live analysis through the UI requires your own Groq API key. Never publish .env.local. Transcripts are sent to an external provider. F1 verification results and environment details are available in the bootstrap report. No API key is required to read these documents.
 
 **Автор / Author:** Yaroslav (ExeteoS) Bogdanovich. AI-assisted engineering; implementation and validation claims will be supported by evidence.
+
+
+## F6 — Фактическое состояние / Actual status (2026-12-22)
+
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+
+[Deployment and quotas](docs/F6-DEPLOYMENT.md) · [User guide](docs/USER-GUIDE.md)

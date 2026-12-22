@@ -1,12 +1,12 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.6 · 2026-12-22**
+**MB-001 · Revision 0.7 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Revision 0.6:** обязательные проверки относятся к MVP.
+**Revision 0.7:** обязательные проверки относятся к MVP.
 T09–T13 отложены. Vitest и Playwright остаются кандидатами,
 а не установленными зависимостями. Ручная проверка Mock
 не доказывает корректность реальной модели.
@@ -62,7 +62,7 @@ Vitest: чистые функции, контракт и mock HTTP; Playwright: 
 
 ## English version
 
-**Revision 0.6:** required checks cover the MVP.
+**Revision 0.7:** required checks cover the MVP.
 T09–T13 are deferred. Vitest and Playwright remain candidates,
 not installed dependencies. Manual mock checks do not prove
 live model correctness. F2 evidence is listed in ROADMAP.md.
@@ -111,3 +111,12 @@ Vitest for pure functions, contract and mock HTTP; Playwright for UI states and 
 ### Acceptance
 
 Mandatory core MB-01–07 is separate from extensions. Statuses: PLANNED / NOT TESTED / PASS / PARTIAL / FAIL; PASS requires real verification at a recorded commit. Publishing specifications is not passing a test. Owner makes final acceptance decision.
+
+
+## F6 — Фактическое состояние / Actual status (2026-12-22)
+
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+
+[Deployment and quotas](F6-DEPLOYMENT.md) · [User guide](USER-GUIDE.md)

@@ -1,12 +1,12 @@
 # Контракт данных / Data contract
 
-**MB-001 · Revision 0.6 · 2026-12-22**
+**MB-001 · Revision 0.7 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.6):** непустая расшифровка,
+**Границы MVP (Revision 0.7):** непустая расшифровка,
 структурированный результат и серверная валидация.
 Модель выбирается серверной конфигурацией.
 Пользовательский выбор модели, BYOK, название архивной
@@ -24,7 +24,7 @@ HTTP-контракт, лимиты и формат sequence закреплен�
 
 ### HTTP-контракт F3
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. F6.2: HTTP-тело ограничено 131 072 байтами до разбора JSON, включая chunked transfer; превышение — 413. HTTP 429 провайдера передаётся клиенту. WAF ещё не настроен. F3 обслуживал две mock-фикстуры; F4 использует реальную модель Groq. Таймаут 30 с, прочие ошибки провайдера/JSON/валидации возвращаются как безопасный HTTP 500.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. Непустая строка обязательна; пробелы проверяются через trim, исходный текст сохраняется. Лишние входные поля игнорируются. Успех 200: `{ "success": true, "result": MeetingResult }`. Ошибка: `{ "success": false, "error": "..." }`; 400 — некорректный JSON/ввод, 413 — превышение длины текста, 500 — ошибка анализа или результата. Максимум сериализованного MeetingResult: 40 000 единиц UTF-16, без HTTP-обёртки. Лимиты не являются лимитами байтов или токенов. F6.2: HTTP-тело ограничено 131 072 байтами до разбора JSON, включая chunked transfer; превышение — 413. HTTP 429 провайдера передаётся клиенту. WAF настроен и проверен на F6. F3 обслуживал две mock-фикстуры; F4 использует реальную модель Groq. Таймаут 30 с, прочие ошибки провайдера/JSON/валидации возвращаются как безопасный HTTP 500.
 
 F5: HTTP-клиент отправляет исходный текст, принимает успешный ответ и передаёт ошибки hook. Типизация JSON на клиенте не является runtime-валидацией; результат проверяется сервером. Контракт не изменён.
 
@@ -107,7 +107,7 @@ F5: HTTP-клиент отправляет исходный текст, прин
 
 ## English version
 
-**MVP scope (Revision 0.6):** non-empty transcript,
+**MVP scope (Revision 0.7):** non-empty transcript,
 structured result and server-side validation.
 The model is selected by server configuration.
 User model selection, BYOK, archive title, manual edits,
@@ -124,7 +124,7 @@ MVP input: a non-empty transcript is required; the model is selected by the serv
 
 ### F3 HTTP contract
 
-`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. F6.2: raw HTTP body capped at 131,072 bytes before JSON parsing, including chunked transfer; overflow returns 413. Provider HTTP 429 is propagated to the client. WAF is not configured yet. F3 served two mock fixtures; F4 uses the live Groq model. Timeout is 30 s; other provider/JSON/validation failures return a safe HTTP 500.
+`POST /api/analyze`: JSON `{ "transcript": "..." }`. A nonblank string is required; trim is used for validation, original text is retained. Extra input fields are ignored. Success 200: `{ "success": true, "result": MeetingResult }`. Failure: `{ "success": false, "error": "..." }`; 400 for invalid JSON/input, 413 for transcript length overflow, 500 for analysis or result failure. Serialized MeetingResult limit: 40,000 UTF-16 code units, excluding the HTTP envelope. These are not byte or token limits. F6.2: raw HTTP body capped at 131,072 bytes before JSON parsing, including chunked transfer; overflow returns 413. Provider HTTP 429 is propagated to the client. WAF configured and verified at F6. F3 served two mock fixtures; F4 uses the live Groq model. Timeout is 30 s; other provider/JSON/validation failures return a safe HTTP 500.
 
 F5: the HTTP client sends original text, accepts successful responses and propagates errors to the hook. Client JSON typing is not runtime validation; results are validated on the server. The contract is unchanged.
 
@@ -202,3 +202,12 @@ Do not store the full transcript, BYOK keys or three duplicate PDF/DOCX/MD files
 Agreed: 30 days from saving; notify 3 days before expiry in account and via email; extend by 30 days from current expiresAt; delete at expiry without renewal. Access, manual delete and re-export are available before expiry.
 
 Proposed technical contract (confirm before implementation): UTC timestamps, deny access to expired entries even if cleanup job is delayed, atomic extension of unexpired entries only, retryable job without systematic notification duplicates, verify physical deletion and account for backups/host retention. Scheduler and email are not yet verified.
+
+
+## F6 — Фактическое состояние / Actual status (2026-12-22)
+
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+
+[Deployment and quotas](F6-DEPLOYMENT.md) · [User guide](USER-GUIDE.md)

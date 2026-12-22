@@ -1,12 +1,12 @@
 # Визуальная система / Design system
 
-**MB-001 · Revision 0.6 · 2026-12-22**
+**MB-001 · Revision 0.7 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы MVP (Revision 0.6):** сохранить текущую
+**Границы MVP (Revision 0.7):** сохранить текущую
 компоновку, состояния ввода, обработки, результата и ошибки.
 Настройки модели, вход, ЛК, редактирование, сохранение
 и экспорт отложены. Неактивные элементы и Mock-панель
@@ -59,7 +59,7 @@ Header: Meeting Brief | модель / настройки | вход / ЛК
 
 ## English version
 
-**MVP scope (Revision 0.6):** retain the current layout,
+**MVP scope (Revision 0.7):** retain the current layout,
 input, processing, result and error states.
 Model settings, sign-in, account, editing, saving
 and export are deferred. Unavailable controls
@@ -107,3 +107,12 @@ Results appear after processing or in an explicitly labeled example. The task ar
 Candidate palette (not final approval): background #17191D, surfaces #22252B, borders #383A40, accent #E5B65C, text #F1F1F3, secondary #A1A1AA. Apply accent to actions and status; distinguish errors by text and icon. Proposed responsive single-column layout on narrow screens, keyboard navigation, focus and readable fonts. Verify actual contrast and long-content behavior before acceptance.
 
 Do not present mockups as functional products. Add screenshots of implementation and a demo after verification.
+
+
+## F6 — Фактическое состояние / Actual status (2026-12-22)
+
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+
+[Deployment and quotas](F6-DEPLOYMENT.md) · [User guide](USER-GUIDE.md)

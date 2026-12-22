@@ -1,12 +1,12 @@
 # Продуктовая спецификация / Product specification
 
-**MB-001 · Revision 0.6 · 2026-12-22**
+**MB-001 · Revision 0.7 · 2026-12-22**
 **RU** — каноническая версия / **EN** — synchronized translation.  
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
 ## Русская версия
 
-**Границы текущего MVP (Revision 0.6):**
+**Границы текущего MVP (Revision 0.7):**
 MB-01–MB-10 обязательны для текущей реализации.
 MB-16 применяется к исходным цитатам, MB-18 — к бесплатной
 серверной интеграции Groq (бесплатная квота аккаунта подтверждена на 2026-12-22).
@@ -65,7 +65,7 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 
 ## English version
 
-**Current MVP scope (Revision 0.6):**
+**Current MVP scope (Revision 0.7):**
 MB-01–MB-10 are in scope.
 MB-16 applies to original excerpts; MB-18 applies to free
 server-side Groq integration (account free quota confirmed on 2026-12-22).
@@ -119,3 +119,12 @@ Audio transcription/upload, automatic task dispatch, invented scheduling, CRM in
 ### Open decisions
 
 Exact email authentication method (OTP/link/password), input and guest quotas, specific public model route, free hosting/SMTP/scheduler availability, request timeouts and retry details, and public source license. Editing an already archived record was not separately agreed and is not promised for version one.
+
+
+## F6 — Фактическое состояние / Actual status (2026-12-22)
+
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+
+[Deployment and quotas](F6-DEPLOYMENT.md) · [User guide](USER-GUIDE.md)
