@@ -32,7 +32,7 @@
 | O-05 | Библиотеки экспорта, поведение длинных/многоязычных документов | Post-MVP |
 | O-06 | Email OTP/ссылка/пароль, SMTP, проверка бесплатных ограничений Supabase, политики RLS и схема | Post-MVP |
 | O-07 | Планировщик, идемпотентность уведомлений, удаление/резервные копии, поведение гонок | Post-MVP |
-| O-08 | Открытая лицензия, публичная ссылка и доказательства, видео/камера | F6–F7 |
+| O-08 | [Лицензия для оценки](../LICENSE.md) определена, демо и результаты проверок опубликованы. Осталось видео с камерой. | F6–F7 |
 
 ### Доказательства F2
 
@@ -117,7 +117,7 @@ First complete the assignment core (F1–F7), then extensions. If budget/infrast
 | O-05 | Export libraries, long/multilingual document behavior | Post-MVP |
 | O-06 | Email OTP/link/password, SMTP, Supabase free limits, RLS policies and schema | Post-MVP |
 | O-07 | Scheduler, notification idempotency, deletion/backups and race behavior | Post-MVP |
-| O-08 | Open-source license, public link and evidence, video/camera | F6–F7 |
+| O-08 | [Evaluation license](../LICENSE.md) defined, demo and verification results published. Video with camera pending. | F6–F7 |
 
 ### F2 evidence
 

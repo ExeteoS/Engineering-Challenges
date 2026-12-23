@@ -57,9 +57,13 @@ MB-11–MB-15, MB-17, редактирование в MB-16 и BYOK/Ollama
 
 Аудиораспознавание, загрузка аудио, автоматическая отправка поручений, планирование сроков, интеграции с CRM, многопользовательское редактирование, хранение полных расшифровок, персональные API-ключи в базе. Не реализовывать без отдельного согласования.
 
+### Условия использования
+
+Для MB-001 действует [лицензия для оценки](../LICENSE.md). Она охватывает исходники, оформление и документацию, а также определяет условия публичной демонстрации.
+
 ### Открытые решения
 
-Точный способ email-входа (OTP/ссылка/пароль), ограничения длины текста и гостевых запросов, конкретный публичный модельный маршрут, доступность бесплатного хостинга/SMTP/планировщика, срок ожидания запроса и правила повторной попытки, лицензия публичных исходников. Сохранение изменений уже архивированной записи отдельно не согласовано; в первой версии не обещается.
+Точный способ email-входа (OTP/ссылка/пароль), ограничения длины текста и гостевых запросов, конкретный публичный модельный маршрут, доступность бесплатного хостинга/SMTP/планировщика, срок ожидания запроса и правила повторной попытки. Сохранение изменений уже архивированной записи отдельно не согласовано; в первой версии не обещается.
 
 ---
 
@@ -116,9 +120,13 @@ Open → enter text → validate → processing → result or error → human re
 
 Audio transcription/upload, automatic task dispatch, invented scheduling, CRM integrations, collaborative editing, full transcript persistence, or personal API-key storage. Do not implement without approval.
 
+### Terms of use
+
+The [evaluation license](../LICENSE.md) for MB-001 covers source code, design and documentation and sets the public demo terms.
+
 ### Open decisions
 
-Exact email authentication method (OTP/link/password), input and guest quotas, specific public model route, free hosting/SMTP/scheduler availability, request timeouts and retry details, and public source license. Editing an already archived record was not separately agreed and is not promised for version one.
+Exact email authentication method (OTP/link/password), input and guest quotas, specific public model route, free hosting/SMTP/scheduler availability, request timeouts and retry details. Editing an already archived record was not separately agreed and is not promised for version one.
 
 
 ## F6 — Фактическое состояние / Actual status (2026-12-22)

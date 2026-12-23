@@ -7,6 +7,14 @@
 
 **[Live demo / Рабочее приложение](https://meeting-brief-ten.vercel.app)** · [User guide / Руководство](docs/USER-GUIDE.md) · [Deployment / Развёртывание](docs/F6-DEPLOYMENT.md)
 
+**[Лицензия и условия демо / License and demo terms](LICENSE.md)** · MB-001
+
+Разрешены просмотр, локальный запуск и оценка на вымышленных данных.
+Для внедрения, перепубликации и коммерческого использования нужно письменное разрешение автора.
+
+Review, local execution and evaluation with fictional data are permitted.
+Operational use, republication and commercial use require the author's written permission.
+
 ## Русская версия
 
 Meeting Brief преобразует расшифровку встречи в резюме,
