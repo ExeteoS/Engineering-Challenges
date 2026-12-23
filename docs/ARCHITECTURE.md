@@ -1,6 +1,6 @@
 # Архитектура / Architecture
 
-**MB-001 · Revision 0.7 · 2026-12-22**
+**MB-001 · Revision 0.8 · 2026-12-23**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
@@ -34,7 +34,7 @@ POST /api/analyze → AnalysisService → GroqProvider.generate(systemPrompt, tr
 
 ### Защита F6.2
 
-API читает поток до 128 КиБ перед JSON.parse; превышение возвращает 413. ProviderRateLimitError преобразуется в HTTP 429; клиент распознаёт 429 до разбора JSON, включая ответ WAF. Hook сохраняет ввод и показывает специальное сообщение. WAF: POST /api/analyze, 3 запроса за 60 секунд на IP, fixed window, HTTP 429; проверен. Глобального распределённого лимитера нет.
+API читает поток до 128 КиБ перед JSON.parse; превышение возвращает 413. ProviderRateLimitError преобразуется в HTTP 429; клиент распознаёт 429 до разбора JSON, включая ответ WAF. Hook сохраняет ввод и показывает специальное сообщение. WAF: POST /api/analyze, 10 запросов за 60 секунд на IP, fixed window, HTTP 429; новый порог проверен владельцем 2026-12-23 (ранее 3). Глобального распределённого лимитера нет.
 
 ### Целевые потоки (F4–F5 и Post-MVP)
 
@@ -105,7 +105,7 @@ POST /api/analyze реализован в F3 (см. DATA-CONTRACT). Перспе
 
 ## English version
 
-F6.2 protection: stream HTTP body up to 128 KiB before JSON parsing; overflow returns 413. ProviderRateLimitError maps to HTTP 429; client checks 429 before JSON parsing, including WAF responses. Hook retains input and displays a dedicated notice. WAF: POST /api/analyze, 3 requests per 60 seconds per IP, fixed window, HTTP 429; verified. No global distributed limiter.
+F6.2 protection: stream HTTP body up to 128 KiB before JSON parsing; overflow returns 413. ProviderRateLimitError maps to HTTP 429; client checks 429 before JSON parsing, including WAF responses. Hook retains input and displays a dedicated notice. WAF: POST /api/analyze, 10 requests per 60 seconds per IP, fixed window, HTTP 429; updated threshold verified by the owner on 2026-12-23 (previously 3). No global distributed limiter.
 
 **Current architecture boundary (Revision 0.7):**
 Next.js, React, TypeScript, local server API,

@@ -1,6 +1,6 @@
 # План проверок / Test plan
 
-**MB-001 · Revision 0.7 · 2026-12-22**
+**MB-001 · Revision 0.8 · 2026-12-23**
 **RU** — каноническая версия / **EN** — synchronized translation.
 [Русская версия](#русская-версия) · [English version](#english-version) · [Project README](../README.md)
 
@@ -120,3 +120,9 @@ Mandatory core MB-01–07 is separate from extensions. Statuses: PLANNED / NOT T
 Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
 
 [Deployment and quotas](F6-DEPLOYMENT.md) · [User guide](USER-GUIDE.md)
+
+## F6 — Повторная проверка WAF / WAF retest (2026-12-23)
+
+Владелец: 12 пустых POST к публичному `/api/analyze` после изменения порога с 3 до 10 запросов за 60 секунд на IP. 01–10: HTTP 400; 11–12: HTTP 429. PASS. Команда и ограничения: [F6-DEPLOYMENT](F6-DEPLOYMENT.md). Реальная LLM не тестировалась в этой проверке.
+
+Owner: 12 empty POST requests to public `/api/analyze` after increasing the threshold from 3 to 10 requests per 60 seconds per IP. 01–10: HTTP 400; 11–12: HTTP 429. PASS. Command and limitations: [F6-DEPLOYMENT](F6-DEPLOYMENT.md). No live LLM test was performed in this check.
