@@ -8,11 +8,11 @@
 | --- | --- |
 | Branch / Ветка | [project/meeting-brief](https://github.com/ExeteoS/Engineering-Challenges/tree/project/meeting-brief) |
 | Focus / Направление | Fullstack · AI integration · structured outputs · API validation and protection |
-| Status / Статус | F6 DEPLOYED & VERIFIED — публичный MVP / public MVP; F7 video pending |
+| Status / Статус | F6 DEPLOYED & VERIFIED — публичный MVP / public MVP; F7 video published / видео опубликовано |
 | Source / Код | Next.js · React · TypeScript · Groq GPT-OSS 120B · Vercel Hobby |
 | Tests / Проверки | Production build and typecheck PASS; F6.2: 16/16 local protection checks; F6.5: 6/6 public HTTP checks, two live scenarios and retry recovery |
 | Public demo / Демо | [Meeting Brief](https://meeting-brief-ten.vercel.app) |
-| Video / Видео | Pending / запланировано |
+| Video / Видео | [Watch / Смотреть (RU)](https://drive.google.com/file/d/1Gg0KWabYn0Qqt_bNb89t4NtBbM8cfkkc/view) |
 
 ### Реализация / Implementation
 
@@ -22,8 +22,8 @@ EN: Summary, agreements, open questions, action plan and supporting excerpts. Se
 
 ### Материалы / Materials
 
-- [User guide / Руководство](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/USER-GUIDE.md)
-- [Deployment and quotas / Деплой и квоты](https://github.com/ExeteoS/Engineering-Challenges/blob/70a016205735d93e1ab99283ab2ae92ce6ef3ad7/docs/F6-DEPLOYMENT.md)
+- [User guide / Руководство](https://github.com/ExeteoS/Engineering-Challenges/blob/66f24f7e83e73ce47f67dc9a2d4a853b8dd25130/docs/USER-GUIDE.md)
+- [Deployment and quotas / Деплой и квоты](https://github.com/ExeteoS/Engineering-Challenges/blob/66f24f7e83e73ce47f67dc9a2d4a853b8dd25130/docs/F6-DEPLOYMENT.md)
 - [F6 documentation checkpoint](https://github.com/ExeteoS/Engineering-Challenges/commit/70a016205735d93e1ab99283ab2ae92ce6ef3ad7)
 - [Public acceptance source baseline](https://github.com/ExeteoS/Engineering-Challenges/commit/c506b3165465383c6ca157ebe3e5d11e27e8965e)
 
