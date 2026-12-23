@@ -1,9 +1,11 @@
 # Meeting Brief
 
 **MB-001 · Engineering Challenges · Fullstack / AI integration**  
-**Status / Статус:** F6 deployed and publicly tested · F7 video pending.
+**Status / Статус:** F6 deployed and publicly tested · F7 video published.
 
 [Русский](#русская-версия) · [English](#english-version) · [Общий каталог / Portfolio index](https://github.com/ExeteoS/Engineering-Challenges/blob/main/PORTFOLIO.md)
+
+**[Video presentation (RU) / Видеопрезентация](https://drive.google.com/file/d/1Gg0KWabYn0Qqt_bNb89t4NtBbM8cfkkc/view)**
 
 **[Live demo / Рабочее приложение](https://meeting-brief-ten.vercel.app)** · [User guide / Руководство](docs/USER-GUIDE.md) · [Deployment / Развёртывание](docs/F6-DEPLOYMENT.md)
 
@@ -109,8 +111,8 @@ Node.js 22.x is required. Live analysis through the UI requires your own Groq AP
 
 ## F6 — Фактическое состояние / Actual status (2026-12-22)
 
-Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 ожидается.
+Публичный MVP: https://meeting-brief-ten.vercel.app. Деплой c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. 22.12.2026: HTTP 200, три 400 и два 429; два live-сценария и восстановление после 429 пройдены. Облачное раскрытие цитат не проверено; мобильная приёмка отложена. Видео F7 опубликовано.
 
-Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video pending.
+Public MVP: https://meeting-brief-ten.vercel.app. Deployment c506b31, Vercel Hobby, Node.js 22.x, production branch project/meeting-brief. On 2026-12-22: HTTP 200, three 400 and two 429 responses; two live scenarios and recovery after 429 passed. Cloud excerpt expansion not verified; mobile acceptance deferred. F7 video published.
 
 [Deployment and quotas](docs/F6-DEPLOYMENT.md) · [User guide](docs/USER-GUIDE.md)
